@@ -10,6 +10,9 @@ import imgBykmtvtion from "../images/projects/bykmtvtion.png";
 import imgYsc from "../images/projects/ysc.png";
 import imgNessa from "../images/projects/nessa.png";
 import imgBazargo from "../images/projects/bazargo.png";
+import imgCompaplus from "../images/projects/compaplus.png";
+import imgMlsa from "../images/projects/mlsa.png";
+import imgMlsaLinkedin from "../images/projects/mlsa-linkedin.png";
 import imgFallback from "../images/design-desk.jpeg";
 
 const cellStyle = {
@@ -75,8 +78,8 @@ const projectList = [
     title: "Accounting Application — CompaPlus",
     description:
       "Personal accounting management app built with ASP.NET Web API and React: journal entries, ledger, balance sheet, income statement, import/export, and more.",
-    url: "https://comptaplus-app.azurewebsites.net",
-    image: imgFallback,
+    url: "https://quantum-arise.com/about/team/emmanuel-amela",
+    image: imgCompaplus,
   },
   {
     title: "Workshop .NET C# — RESTful API",
@@ -97,7 +100,14 @@ const projectList = [
     description:
       "Community work, tech workshops and student engagement as a Microsoft Learn Student Ambassador.",
     url: "https://mvp.microsoft.com/fr-FR/studentambassadors/profile/8a9ab462-afce-4e4c-b222-abc409bac550",
-    image: imgFallback,
+    image: imgMlsa,
+  },
+  {
+    title: "Global Power Platform Bootcamp 2024",
+    description:
+      "Participation as Microsoft Learn Student Ambassador / Microsoft User Group Lomé — Power Platform workshops and community engagement at ESGIS Adidogomé.",
+    url: "https://www.linkedin.com/posts/emmanuel-amela_gppb24-microsoft-powerapps-ugcPost-7167619700137435136-X4eq/?utm_source=share&utm_medium=member_desktop",
+    image: imgMlsaLinkedin,
   },
 ];
 
