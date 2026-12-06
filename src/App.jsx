@@ -26,6 +26,7 @@ import PolitiqueProtectionDonneesPersonnelles from "./Components/PolitiqueProtec
 import PolitiqueCookies from "./Components/PolitiqueCookies";
 import DeclarationAccessibilite from "./Components/DeclarationAccessibilite";
 import Securite from "./Components/Securite";
+import ResearchBlog from "./Components/ResearchBlog";
 
 import "./styles.css";
 
@@ -139,6 +140,13 @@ const App = () => {
         <Route path="/ressources" element={
           <Layout>
             <Ressources />
+          </Layout>
+        } />
+
+        {/* Research interest and blog */}
+        <Route path="/research-blog" element={
+          <Layout>
+            <ResearchBlog />
           </Layout>
         } />
         

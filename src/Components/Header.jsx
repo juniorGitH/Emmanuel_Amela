@@ -334,6 +334,14 @@ const Header = () => {
                 Ressources
               </Link>
 
+              <Link
+                to="/research-blog"
+                style={navLinkStyle(location.pathname === '/research-blog')}
+                onClick={() => setShowProfileMenu(false)}
+              >
+                Research & Blog
+              </Link>
+
               {/* Bouton CV - Desktop */}
               <button
                 onClick={handleCVDownload}
@@ -618,6 +626,16 @@ const Header = () => {
               Ressources
             </Link>
 
+            <Link
+              to="/research-blog"
+              onClick={() => setIsMenuOpen(false)}
+              style={mobileNavLinkStyle(location.pathname === '/research-blog')}
+              className="mobile-menu-item"
+            >
+              <span className="menu-icon">⚛️</span>
+              Research & Blog
+            </Link>
+
             {/* Bouton CV dans le menu mobile (texte complet) */}
             <button
               onClick={handleCVDownload}
@@ -838,7 +856,7 @@ const Header = () => {
           align-items: center;
           justify-content: center;
           flex: 1;
-          max-width: 650px;
+          max-width: 780px;
           margin: 0 1rem;
         }
 
