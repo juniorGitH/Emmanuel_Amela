@@ -1,5 +1,5 @@
 /**
- * Ressources component - Page des ressources avec chargement depuis localStorage
+ * Ressources component — tutoriels, packages, et articles scientifiques
  */
 
 import React, { useState, useEffect } from "react";
@@ -18,6 +18,115 @@ const cellStyle = {
   justifyContent: "space-between",
 };
 
+const sectionTitleStyle = {
+  color: "#2c3e50",
+  fontSize: "clamp(1.25rem, 2.5vw, 1.5rem)",
+  margin: "0 0 0.35rem",
+};
+
+const defaultResources = [
+  {
+    id: 101,
+    title: "Notes on NISQ limits and hybrid classical–quantum pipelines",
+    description:
+      "Working notes on where noisy intermediate-scale quantum devices can still help, and how classical HPC should wrap them. Draft for a future scientific article.",
+    type: "scientific",
+    category: "Quantum computing",
+    status: "draft",
+    date: "2026-11-15T00:00:00.000Z",
+    author: "Emmanuel AMELA",
+    link: "",
+  },
+  {
+    id: 102,
+    title: "From gates to logical qubits: a software engineer’s reading of QEC progress",
+    description:
+      "Survey-style article in preparation on surface-code milestones (2023–2026), physical vs logical metrics, and implications for quantum software tooling.",
+    type: "scientific",
+    category: "Quantum error correction",
+    status: "in-progress",
+    date: "2026-12-01T00:00:00.000Z",
+    author: "Emmanuel AMELA",
+    link: "",
+  },
+  {
+    id: 1,
+    title: "Guide complet React Hooks",
+    description:
+      "Tout ce que vous devez savoir sur les hooks React, avec des exemples pratiques",
+    type: "tutorial",
+    category: "React",
+    status: "published",
+    date: new Date().toISOString(),
+    author: "Emmanuel AMELA",
+  },
+  {
+    id: 2,
+    title: "Package NPM: utils-js",
+    description: "Collection d'utilitaires JavaScript réutilisables",
+    type: "package",
+    category: "JavaScript",
+    status: "published",
+    date: new Date().toISOString(),
+    author: "Emmanuel AMELA",
+  },
+  {
+    id: 3,
+    title: "Snippet: Hook useFetch personnalisé",
+    description: "Hook React pour gérer les appels API avec gestion d'état",
+    type: "snippet",
+    category: "React",
+    status: "published",
+    date: new Date().toISOString(),
+    author: "Emmanuel AMELA",
+  },
+  {
+    id: 4,
+    title: "Optimisation des performances en React",
+    description:
+      "Techniques avancées pour améliorer les performances de vos applications React",
+    type: "article",
+    category: "React",
+    status: "published",
+    date: new Date().toISOString(),
+    author: "Emmanuel AMELA",
+  },
+];
+
+const statusLabel = (status) => {
+  switch (status) {
+    case "published":
+      return "Published";
+    case "preprint":
+      return "Preprint";
+    case "in-progress":
+      return "In progress";
+    case "draft":
+      return "Draft";
+    default:
+      return status || "Draft";
+  }
+};
+
+const typeLabel = (type) => {
+  switch (type) {
+    case "scientific":
+      return "Scientific article";
+    case "tutorial":
+      return "Tutorial";
+    case "package":
+      return "NPM package";
+    case "snippet":
+      return "Snippet";
+    case "article":
+      return "Dev article";
+    case "video":
+      return "Video";
+    default:
+      return type;
+  }
+};
+
 const Ressources = () => {
   const [resources, setResources] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
@@ -26,57 +135,24 @@ const Ressources = () => {
 
   useEffect(() => {
     const savedResources = localStorage.getItem("adminResources");
-    if (savedResources) {
-      const parsedResources = JSON.parse(savedResources);
-      setResources(parsedResources);
-      setFilteredResources(parsedResources);
-    } else {
-      const defaultResources = [
-        {
-          id: 1,
-          title: "Guide complet React Hooks",
-          description:
-            "Tout ce que vous devez savoir sur les hooks React, avec des exemples pratiques",
-          type: "tutorial",
-          category: "React",
-          date: new Date().toISOString(),
-          author: "Emmanuel AMELA",
-        },
-        {
-          id: 2,
-          title: "Package NPM: utils-js",
-          description: "Collection d'utilitaires JavaScript réutilisables",
-          type: "package",
-          category: "JavaScript",
-          date: new Date().toISOString(),
-          author: "Emmanuel AMELA",
-        },
-        {
-          id: 3,
-          title: "Snippet: Hook useFetch personnalisé",
-          description:
-            "Hook React pour gérer les appels API avec gestion d'état",
-          type: "snippet",
-          category: "React",
-          date: new Date().toISOString(),
-          author: "Emmanuel AMELA",
-        },
-        {
-          id: 4,
-          title: "Optimisation des performances en React",
-          description:
-            "Techniques avancées pour améliorer les performances de vos applications React",
-          type: "article",
-          category: "React",
-          date: new Date().toISOString(),
-          author: "Emmanuel AMELA",
-        },
-      ];
+    let list = savedResources ? JSON.parse(savedResources) : [];
 
-      setResources(defaultResources);
-      setFilteredResources(defaultResources);
-      localStorage.setItem("adminResources", JSON.stringify(defaultResources));
+    if (!list.length) {
+      list = defaultResources;
+      localStorage.setItem("adminResources", JSON.stringify(list));
+    } else {
+      const hasScientific = list.some((r) => r.type === "scientific");
+      if (!hasScientific) {
+        const scientificDefaults = defaultResources.filter(
+          (r) => r.type === "scientific"
+        );
+        list = [...scientificDefaults, ...list];
+        localStorage.setItem("adminResources", JSON.stringify(list));
+      }
     }
+
+    setResources(list);
+    setFilteredResources(list);
   }, []);
 
   useEffect(() => {
@@ -92,12 +168,107 @@ const Ressources = () => {
         (resource) =>
           resource.title.toLowerCase().includes(term) ||
           resource.description.toLowerCase().includes(term) ||
-          resource.category.toLowerCase().includes(term)
+          (resource.category || "").toLowerCase().includes(term) ||
+          (resource.status || "").toLowerCase().includes(term)
       );
     }
 
     setFilteredResources(filtered);
   }, [resources, filterType, searchTerm]);
+
+  const scientificItems = filteredResources.filter(
+    (r) => r.type === "scientific"
+  );
+  const otherItems = filteredResources.filter((r) => r.type !== "scientific");
+
+  const renderCard = (resource) => (
+    <article key={resource.id} style={cellStyle}>
+      <div>
+        <h3
+          style={{
+            margin: "0 0 0.5rem",
+            color: "#222",
+            fontSize: "1.15rem",
+            fontWeight: 600,
+            lineHeight: 1.35,
+          }}
+        >
+          {resource.title}
+        </h3>
+        <p
+          style={{
+            margin: "0 0 0.75rem",
+            fontSize: "0.82rem",
+            color: "#7f8c8d",
+          }}
+        >
+          {typeLabel(resource.type)}
+          {resource.category ? ` · ${resource.category}` : ""}
+          {resource.type === "scientific"
+            ? ` · ${statusLabel(resource.status)}`
+            : ""}
+        </p>
+        <p
+          style={{
+            margin: 0,
+            color: "#444",
+            fontSize: "0.95rem",
+            lineHeight: 1.6,
+          }}
+        >
+          {resource.description}
+        </p>
+      </div>
+
+      <div
+        style={{
+          marginTop: "1rem",
+          paddingTop: "0.85rem",
+          borderTop: "1px solid #e5e5e5",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "0.75rem",
+          flexWrap: "wrap",
+          fontSize: "0.82rem",
+          color: "#7f8c8d",
+        }}
+      >
+        <span>{new Date(resource.date).toLocaleDateString()}</span>
+        <span>{resource.author || "Emmanuel AMELA"}</span>
+      </div>
+
+      {resource.link ? (
+        <a
+          href={resource.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-block",
+            marginTop: "0.85rem",
+            color: "#0066cc",
+            fontWeight: 500,
+            fontSize: "0.9rem",
+            textDecoration: "none",
+          }}
+        >
+          {resource.type === "scientific" ? "Open article →" : "Open resource →"}
+        </a>
+      ) : null}
+    </article>
+  );
+
+  const renderGrid = (items) => (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+        gap: "1.25rem",
+      }}
+    >
+      {items.map(renderCard)}
+    </div>
+  );
 
   return (
     <section
@@ -129,19 +300,20 @@ const Ressources = () => {
               marginBottom: "0.75rem",
             }}
           >
-            Ressources & Tutoriels
+            Resources, tutorials &amp; scientific articles
           </h1>
           <p
             style={{
               fontSize: "1.05rem",
               color: "#5d6d7e",
-              maxWidth: "600px",
+              maxWidth: "680px",
               margin: "0 auto 1.25rem",
               lineHeight: 1.65,
             }}
           >
-            Packages npm, tutoriels, snippets de code et ressources de
-            développement
+            Development materials (tutorials, packages, snippets) and my
+            scientific writing — including drafts and work in progress, not only
+            published papers.
           </p>
 
           <Link
@@ -153,7 +325,7 @@ const Ressources = () => {
               fontWeight: 500,
             }}
           >
-            ← Retour à l&apos;accueil
+            ← Back to home
           </Link>
         </div>
 
@@ -190,7 +362,7 @@ const Ressources = () => {
                     fontSize: "0.9rem",
                   }}
                 >
-                  Filtrer par type
+                  Filter by type
                 </label>
                 <select
                   value={filterType}
@@ -203,12 +375,13 @@ const Ressources = () => {
                     backgroundColor: "#fff",
                   }}
                 >
-                  <option value="all">Tous les types</option>
-                  <option value="tutorial">Tutoriels</option>
-                  <option value="package">Packages NPM</option>
-                  <option value="snippet">Snippets de code</option>
-                  <option value="article">Articles</option>
-                  <option value="video">Vidéos</option>
+                  <option value="all">All</option>
+                  <option value="scientific">Scientific articles</option>
+                  <option value="tutorial">Tutorials</option>
+                  <option value="package">NPM packages</option>
+                  <option value="snippet">Snippets</option>
+                  <option value="article">Dev articles</option>
+                  <option value="video">Videos</option>
                 </select>
               </div>
 
@@ -221,13 +394,13 @@ const Ressources = () => {
                     fontSize: "0.9rem",
                   }}
                 >
-                  Rechercher
+                  Search
                 </label>
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  placeholder="Rechercher une ressource..."
+                  placeholder="Search title, topic, status..."
                   style={{
                     padding: "0.5rem 1rem",
                     border: "1px solid #ddd",
@@ -246,7 +419,7 @@ const Ressources = () => {
                 fontSize: "0.9rem",
               }}
             >
-              {filteredResources.length} ressource(s)
+              {filteredResources.length} item(s)
             </p>
           </div>
         </div>
@@ -261,75 +434,58 @@ const Ressources = () => {
             }}
           >
             <h3 style={{ color: "#5d6d7e", marginBottom: "0.5rem" }}>
-              Aucune ressource trouvée
+              No items found
             </h3>
             <p style={{ color: "#7f8c8d", margin: 0 }}>
-              Aucune ressource ne correspond à vos critères de recherche.
+              Nothing matches your current filters.
             </p>
           </div>
         ) : (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-              gap: "1.25rem",
-            }}
-          >
-            {filteredResources.map((resource) => (
-              <article key={resource.id} style={cellStyle}>
-                <div>
-                  <h3
-                    style={{
-                      margin: "0 0 0.5rem",
-                      color: "#222",
-                      fontSize: "1.15rem",
-                      fontWeight: 600,
-                      lineHeight: 1.35,
-                    }}
-                  >
-                    {resource.title}
-                  </h3>
+          <>
+            {(filterType === "all" || filterType === "scientific") &&
+              scientificItems.length > 0 && (
+                <div style={{ marginBottom: "2.75rem" }}>
+                  <h2 style={sectionTitleStyle}>Scientific articles</h2>
                   <p
                     style={{
-                      margin: "0 0 0.75rem",
-                      fontSize: "0.82rem",
                       color: "#7f8c8d",
-                    }}
-                  >
-                    {resource.type}
-                    {resource.category ? ` · ${resource.category}` : ""}
-                  </p>
-                  <p
-                    style={{
-                      margin: 0,
-                      color: "#444",
+                      margin: "0 0 1.25rem",
                       fontSize: "0.95rem",
-                      lineHeight: 1.6,
+                      lineHeight: 1.55,
                     }}
                   >
-                    {resource.description}
+                    Research writing in quantum computing and related topics.
+                    Status can be draft, in progress, preprint, or published.
                   </p>
+                  {renderGrid(scientificItems)}
                 </div>
+              )}
 
-                <div
-                  style={{
-                    marginTop: "1rem",
-                    paddingTop: "0.85rem",
-                    borderTop: "1px solid #e5e5e5",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    gap: "0.75rem",
-                    flexWrap: "wrap",
-                    fontSize: "0.82rem",
-                    color: "#7f8c8d",
-                  }}
-                >
-                  <span>{new Date(resource.date).toLocaleDateString()}</span>
-                  <span>{resource.author || "Emmanuel AMELA"}</span>
+            {(filterType === "all" || filterType !== "scientific") &&
+              otherItems.length > 0 && (
+                <div style={{ marginBottom: "2rem" }}>
+                  {filterType === "all" && (
+                    <>
+                      <h2 style={sectionTitleStyle}>
+                        Tutorials &amp; development resources
+                      </h2>
+                      <p
+                        style={{
+                          color: "#7f8c8d",
+                          margin: "0 0 1.25rem",
+                          fontSize: "0.95rem",
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        Practical materials for software engineering and
+                        learning.
+                      </p>
+                    </>
+                  )}
+                  {renderGrid(otherItems)}
                 </div>
-              </article>
-            ))}
-          </div>
+              )}
+          </>
         )}
 
         <div
@@ -348,7 +504,7 @@ const Ressources = () => {
               fontSize: "1.2rem",
             }}
           >
-            Proposer une ressource
+            Suggest a resource or discuss a paper
           </h3>
           <p
             style={{
@@ -358,8 +514,8 @@ const Ressources = () => {
               lineHeight: 1.65,
             }}
           >
-            Vous avez un tutoriel, un package ou un article utile à partager ?
-            Envoyez-moi un message.
+            Have a tutorial idea, or feedback on a scientific draft? Send me a
+            message.
           </p>
 
           <a
@@ -375,7 +531,7 @@ const Ressources = () => {
               textDecoration: "none",
             }}
           >
-            Me contacter
+            Contact me
           </a>
         </div>
       </div>

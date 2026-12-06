@@ -20,7 +20,8 @@ const Admin = () => {
     description: "",
     type: "tutorial",
     category: "",
-    link: ""
+    link: "",
+    status: "published"
   });
 
   useEffect(() => {
@@ -80,7 +81,7 @@ const Admin = () => {
       id: Date.now(),
       ...newResource,
       date: new Date().toISOString(),
-      status: "published",
+      status: newResource.status || "published",
       author: "Emmanuel AMELA"
     };
 
@@ -94,7 +95,8 @@ const Admin = () => {
       description: "",
       type: "tutorial",
       category: "",
-      link: ""
+      link: "",
+      status: "published"
     });
 
     alert("Ressource ajoutée avec succès !");
@@ -349,14 +351,46 @@ const Admin = () => {
                       cursor: "pointer"
                     }}
                   >
+                    <option value="scientific">Article scientifique</option>
                     <option value="tutorial">Tutoriel</option>
                     <option value="package">Package NPM</option>
                     <option value="snippet">Snippet de code</option>
-                    <option value="article">Article</option>
+                    <option value="article">Article technique</option>
                     <option value="video">Vidéo</option>
                   </select>
                 </div>
               </div>
+
+              {newResource.type === "scientific" && (
+                <div style={{ marginBottom: "1rem" }}>
+                  <label style={{
+                    display: "block",
+                    marginBottom: "0.5rem",
+                    color: "#5d6d7e",
+                    fontSize: isMobile ? "0.9rem" : "1rem"
+                  }}>
+                    Statut de publication
+                  </label>
+                  <select
+                    value={newResource.status}
+                    onChange={(e) => setNewResource({...newResource, status: e.target.value})}
+                    style={{
+                      width: "100%",
+                      padding: "0.8rem",
+                      borderRadius: "6px",
+                      border: "1px solid #ddd",
+                      fontSize: isMobile ? "0.95rem" : "1rem",
+                      backgroundColor: "white",
+                      cursor: "pointer"
+                    }}
+                  >
+                    <option value="draft">Brouillon (draft)</option>
+                    <option value="in-progress">En cours</option>
+                    <option value="preprint">Preprint</option>
+                    <option value="published">Publié</option>
+                  </select>
+                </div>
+              )}
 
               <div style={{ marginBottom: "1rem" }}>
                 <label style={{ 
