@@ -9,6 +9,7 @@ import imgDeguelab from "../images/projects/deguelab.png";
 import imgBykmtvtion from "../images/projects/bykmtvtion.png";
 import imgYsc from "../images/projects/ysc.png";
 import imgNessa from "../images/projects/nessa.png";
+import imgBazargo from "../images/projects/bazargo.png";
 import imgFallback from "../images/design-desk.jpeg";
 
 const cellStyle = {
@@ -65,10 +66,10 @@ const projectList = [
   {
     title: "Bazargo",
     description:
-      "Commerce / marketplace web project for Bazargo — catalog and online selling experience. Not deployed yet.",
+      "Plateforme de livraison multi-apps (client, vendeur, livreur, agence, admin) : panier, suivi GPS en temps réel, attribution par zone, paiement sécurisé avec rétention d’argent, et API ASP.NET + apps Flutter. Projet local livessime — déploiement public encore en cours.",
     url: null,
-    image: imgFallback,
-    status: "En cours — pas encore déployé",
+    image: imgBazargo,
+    status: "En local — pas encore déployé en production",
   },
   {
     title: "Accounting Application — CompaPlus",
