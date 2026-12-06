@@ -296,13 +296,13 @@ const Header = () => {
                 À propos
               </button>
               
-              <button 
-                onClick={(e) => handleSectionClick('portfolio', e)}
-                style={navLinkStyle(false)}
-                className="nav-link-button"
+              <Link
+                to="/portfolio"
+                style={navLinkStyle(location.pathname === '/portfolio')}
+                onClick={() => setShowProfileMenu(false)}
               >
                 Portfolio
-              </button>
+              </Link>
               
               <Link 
                 to="/ressources" 
@@ -504,13 +504,14 @@ const Header = () => {
               À propos
             </button>
             
-            <button 
-              onClick={(e) => handleSectionClick('portfolio', e)}
-              style={mobileNavLinkStyle(false)}
+            <Link
+              to="/portfolio"
+              onClick={() => setIsMenuOpen(false)}
+              style={mobileNavLinkStyle(location.pathname === '/portfolio')}
               className="mobile-menu-item"
             >
               Portfolio
-            </button>
+            </Link>
             
             <Link 
               to="/ressources" 

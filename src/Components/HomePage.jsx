@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Home from "./Home";
 import About from "./About";
-import Portfolio from "./Portfolio";
 
 const HomePage = ({ name, title }) => {
   const location = useLocation();
@@ -32,7 +31,6 @@ const HomePage = ({ name, title }) => {
     <>
       <Home name={name} title={title} />
       <About />
-      <Portfolio />
     </>
   );
 };

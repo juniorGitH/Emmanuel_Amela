@@ -115,7 +115,6 @@ const HomePage = ({ name, title }) => {
     <>
       <Home name={name} title={title} />
       <About />
-      <Portfolio />
     </>
   );
 };
@@ -131,6 +130,13 @@ const App = () => {
           </Layout>
         } />
         
+        {/* Portfolio */}
+        <Route path="/portfolio" element={
+          <Layout>
+            <Portfolio />
+          </Layout>
+        } />
+
         {/* Ressources */}
         <Route path="/ressources" element={
           <Layout>
