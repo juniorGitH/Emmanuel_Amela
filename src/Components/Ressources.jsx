@@ -5,6 +5,19 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
+const cellStyle = {
+  backgroundColor: "#f9f9f9",
+  borderRadius: "8px",
+  padding: "1.25rem",
+  boxShadow: "0 2px 5px rgba(0,0,0,0.05)",
+  border: "1px solid #ececec",
+  boxSizing: "border-box",
+  height: "100%",
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "space-between",
+};
+
 const Ressources = () => {
   const [resources, setResources] = useState([]);
   const [filteredResources, setFilteredResources] = useState([]);
@@ -92,14 +105,15 @@ const Ressources = () => {
       style={{
         minHeight: "100vh",
         paddingTop: "6rem",
-        backgroundColor: "#f8f9fa",
+        paddingBottom: "3rem",
+        backgroundColor: "#ffffff",
       }}
     >
       <div
         style={{
-          maxWidth: "900px",
+          maxWidth: "1100px",
           margin: "0 auto",
-          padding: "2rem",
+          padding: "2rem 1rem",
         }}
       >
         <div
@@ -122,8 +136,8 @@ const Ressources = () => {
               fontSize: "1.05rem",
               color: "#5d6d7e",
               maxWidth: "600px",
-              margin: "0 auto 1.5rem",
-              lineHeight: 1.6,
+              margin: "0 auto 1.25rem",
+              lineHeight: 1.65,
             }}
           >
             Packages npm, tutoriels, snippets de code et ressources de
@@ -134,7 +148,7 @@ const Ressources = () => {
             to="/"
             style={{
               display: "inline-block",
-              color: "#3498db",
+              color: "#0066cc",
               textDecoration: "none",
               fontWeight: 500,
             }}
@@ -145,11 +159,10 @@ const Ressources = () => {
 
         <div
           style={{
-            backgroundColor: "white",
-            padding: "1.5rem",
-            borderRadius: "8px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
+            ...cellStyle,
+            height: "auto",
             marginBottom: "2rem",
+            backgroundColor: "#fff",
           }}
         >
           <div
@@ -187,6 +200,7 @@ const Ressources = () => {
                     border: "1px solid #ddd",
                     borderRadius: "5px",
                     fontSize: "1rem",
+                    backgroundColor: "#fff",
                   }}
                 >
                   <option value="all">Tous les types</option>
@@ -237,97 +251,111 @@ const Ressources = () => {
           </div>
         </div>
 
-        <div
-          style={{
-            backgroundColor: "white",
-            padding: "clamp(1.25rem, 3vw, 2rem)",
-            borderRadius: "8px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
-          }}
-        >
-          {filteredResources.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "1.5rem 0" }}>
-              <h3 style={{ color: "#5d6d7e", marginBottom: "0.5rem" }}>
-                Aucune ressource trouvée
-              </h3>
-              <p style={{ color: "#7f8c8d", margin: 0 }}>
-                Aucune ressource ne correspond à vos critères de recherche.
-              </p>
-            </div>
-          ) : (
-            filteredResources.map((resource, index) => (
-              <article
-                key={resource.id}
-                style={{
-                  marginBottom:
-                    index === filteredResources.length - 1 ? 0 : "1.5rem",
-                  paddingBottom:
-                    index === filteredResources.length - 1 ? 0 : "1.5rem",
-                  borderBottom:
-                    index === filteredResources.length - 1
-                      ? "none"
-                      : "1px solid #eee",
-                }}
-              >
-                <h3
+        {filteredResources.length === 0 ? (
+          <div
+            style={{
+              ...cellStyle,
+              height: "auto",
+              textAlign: "center",
+              padding: "2.5rem 1.5rem",
+            }}
+          >
+            <h3 style={{ color: "#5d6d7e", marginBottom: "0.5rem" }}>
+              Aucune ressource trouvée
+            </h3>
+            <p style={{ color: "#7f8c8d", margin: 0 }}>
+              Aucune ressource ne correspond à vos critères de recherche.
+            </p>
+          </div>
+        ) : (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: "1.25rem",
+            }}
+          >
+            {filteredResources.map((resource) => (
+              <article key={resource.id} style={cellStyle}>
+                <div>
+                  <h3
+                    style={{
+                      margin: "0 0 0.5rem",
+                      color: "#222",
+                      fontSize: "1.15rem",
+                      fontWeight: 600,
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {resource.title}
+                  </h3>
+                  <p
+                    style={{
+                      margin: "0 0 0.75rem",
+                      fontSize: "0.82rem",
+                      color: "#7f8c8d",
+                    }}
+                  >
+                    {resource.type}
+                    {resource.category ? ` · ${resource.category}` : ""}
+                  </p>
+                  <p
+                    style={{
+                      margin: 0,
+                      color: "#444",
+                      fontSize: "0.95rem",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {resource.description}
+                  </p>
+                </div>
+
+                <div
                   style={{
-                    margin: "0 0 0.35rem",
-                    color: "#2c3e50",
-                    fontSize: "1.15rem",
-                  }}
-                >
-                  {resource.title}
-                </h3>
-                <p
-                  style={{
-                    margin: "0 0 0.5rem",
-                    fontSize: "0.85rem",
+                    marginTop: "1rem",
+                    paddingTop: "0.85rem",
+                    borderTop: "1px solid #e5e5e5",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: "0.75rem",
+                    flexWrap: "wrap",
+                    fontSize: "0.82rem",
                     color: "#7f8c8d",
                   }}
                 >
-                  {resource.type}
-                  {resource.category ? ` · ${resource.category}` : ""}
-                  {" · "}
-                  {new Date(resource.date).toLocaleDateString()}
-                  {" · "}
-                  {resource.author || "Emmanuel AMELA"}
-                </p>
-                <p
-                  style={{
-                    margin: 0,
-                    color: "#5d6d7e",
-                    fontSize: "0.95rem",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {resource.description}
-                </p>
+                  <span>{new Date(resource.date).toLocaleDateString()}</span>
+                  <span>{resource.author || "Emmanuel AMELA"}</span>
+                </div>
               </article>
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
 
         <div
           style={{
-            backgroundColor: "white",
-            padding: "2rem",
-            borderRadius: "8px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
+            ...cellStyle,
+            height: "auto",
             marginTop: "2rem",
             textAlign: "center",
+            alignItems: "center",
           }}
         >
-          <h3 style={{ color: "#2c3e50", marginBottom: "0.75rem" }}>
+          <h3
+            style={{
+              color: "#222",
+              margin: "0 0 0.75rem",
+              fontSize: "1.2rem",
+            }}
+          >
             Proposer une ressource
           </h3>
           <p
             style={{
               color: "#5d6d7e",
-              marginBottom: "1.5rem",
-              maxWidth: "600px",
-              marginLeft: "auto",
-              marginRight: "auto",
-              lineHeight: 1.6,
+              marginBottom: "1.25rem",
+              maxWidth: "560px",
+              lineHeight: 1.65,
             }}
           >
             Vous avez un tutoriel, un package ou un article utile à partager ?
@@ -337,15 +365,14 @@ const Ressources = () => {
           <a
             href="mailto:Emmanuel.Amela@studentambassadors.com"
             style={{
+              display: "inline-block",
               backgroundColor: "#3498db",
               color: "white",
-              border: "none",
-              padding: "0.75rem 1.4rem",
+              padding: "0.7rem 1.35rem",
               borderRadius: "5px",
-              fontSize: "1rem",
+              fontSize: "0.95rem",
               fontWeight: 500,
               textDecoration: "none",
-              display: "inline-block",
             }}
           >
             Me contacter

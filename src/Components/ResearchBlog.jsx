@@ -115,6 +115,25 @@ This page is the public notebook for that journey.`,
   },
 ];
 
+const cellStyle = {
+  backgroundColor: "#f9f9f9",
+  borderRadius: "8px",
+  padding: "1.25rem",
+  boxShadow: "0 2px 5px rgba(0,0,0,0.05)",
+  border: "1px solid #ececec",
+  boxSizing: "border-box",
+  height: "100%",
+  display: "flex",
+  flexDirection: "column",
+};
+
+const sectionTitleStyle = {
+  color: "#2c3e50",
+  fontSize: "clamp(1.25rem, 2.5vw, 1.6rem)",
+  margin: "0 0 0.5rem",
+  textAlign: "center",
+};
+
 const ResearchBlog = () => {
   const [expandedPost, setExpandedPost] = useState(null);
 
@@ -125,17 +144,17 @@ const ResearchBlog = () => {
         minHeight: "100vh",
         paddingTop: "6rem",
         paddingBottom: "3rem",
-        backgroundColor: "#f8f9fa",
+        backgroundColor: "#ffffff",
       }}
     >
       <div
         style={{
-          maxWidth: "900px",
+          maxWidth: "1100px",
           margin: "0 auto",
-          padding: "2rem",
+          padding: "2rem 1rem",
         }}
       >
-        <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
+        <div style={{ textAlign: "center", marginBottom: "2.75rem" }}>
           <h1
             style={{
               fontSize: "clamp(1.8rem, 4vw, 2.5rem)",
@@ -149,9 +168,9 @@ const ResearchBlog = () => {
             style={{
               fontSize: "1.05rem",
               color: "#5d6d7e",
-              maxWidth: "640px",
-              margin: "0 auto 1.5rem",
-              lineHeight: 1.6,
+              maxWidth: "680px",
+              margin: "0 auto 1.25rem",
+              lineHeight: 1.65,
             }}
           >
             Quantum computing notes, research directions, and short posts on
@@ -161,7 +180,7 @@ const ResearchBlog = () => {
             to="/"
             style={{
               display: "inline-block",
-              color: "#3498db",
+              color: "#0066cc",
               textDecoration: "none",
               fontWeight: 500,
             }}
@@ -170,267 +189,227 @@ const ResearchBlog = () => {
           </Link>
         </div>
 
-        <div
-          style={{
-            backgroundColor: "white",
-            padding: "clamp(1.25rem, 3vw, 2rem)",
-            borderRadius: "8px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
-            marginBottom: "2rem",
-          }}
-        >
-          <h2
-            style={{
-              color: "#2c3e50",
-              fontSize: "clamp(1.2rem, 2.5vw, 1.5rem)",
-              marginTop: 0,
-              marginBottom: "1rem",
-              borderBottom: "2px solid #eee",
-              paddingBottom: "0.5rem",
-            }}
-          >
-            Why we need qubit processors
-          </h2>
+        {/* Intro */}
+        <div style={{ marginBottom: "3rem" }}>
+          <h2 style={sectionTitleStyle}>Why we need qubit processors</h2>
           <p
             style={{
-              color: "#34495e",
+              color: "#5d6d7e",
               lineHeight: 1.7,
               fontSize: "1rem",
-              marginBottom: "1.5rem",
+              maxWidth: "760px",
+              margin: "0 auto 1.5rem",
+              textAlign: "center",
             }}
           >
             Classical computers already dominate general-purpose computing. We
             still need qubit processors because some problems are shaped by
             quantum physics or by mathematical structure that quantum algorithms
-            exploit better than classical machines. Here are the main advantages
-            compared with classical computing.
+            exploit better than classical machines.
           </p>
 
-          {quantumAdvantages.map((item) => (
-            <div
-              key={item.title}
-              style={{
-                marginBottom: "1.25rem",
-                paddingBottom: "1.25rem",
-                borderBottom: "1px solid #eee",
-              }}
-            >
-              <h3
-                style={{
-                  margin: "0 0 0.5rem",
-                  color: "#2c3e50",
-                  fontSize: "1.05rem",
-                }}
-              >
-                {item.title}
-              </h3>
-              <p
-                style={{
-                  margin: "0 0 0.35rem",
-                  fontSize: "0.95rem",
-                  color: "#5d6d7e",
-                  lineHeight: 1.6,
-                }}
-              >
-                <strong>Classical:</strong> {item.classical}
-              </p>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: "0.95rem",
-                  color: "#34495e",
-                  lineHeight: 1.6,
-                }}
-              >
-                <strong>Quantum:</strong> {item.quantum}
-              </p>
-            </div>
-          ))}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: "1.25rem",
+            }}
+          >
+            {quantumAdvantages.map((item) => (
+              <article key={item.title} style={cellStyle}>
+                <h3
+                  style={{
+                    margin: "0 0 0.85rem",
+                    color: "#222",
+                    fontSize: "1.1rem",
+                    fontWeight: 600,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  style={{
+                    margin: "0 0 0.65rem",
+                    fontSize: "0.92rem",
+                    color: "#666",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  <strong style={{ color: "#444" }}>Classical.</strong>{" "}
+                  {item.classical}
+                </p>
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: "0.92rem",
+                    color: "#444",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  <strong style={{ color: "#222" }}>Quantum.</strong>{" "}
+                  {item.quantum}
+                </p>
+              </article>
+            ))}
+          </div>
 
           <p
             style={{
-              margin: 0,
+              margin: "1.5rem auto 0",
+              maxWidth: "760px",
               color: "#5d6d7e",
               lineHeight: 1.65,
               fontSize: "0.95rem",
+              textAlign: "center",
             }}
           >
             Today&apos;s quantum processors are still noisy. Broad practical
             advantage needs fault-tolerant logical qubits. Current research sits
-            between NISQ experiments and that longer-term goal — the space I want
-            to work in as a software engineer moving into quantum research.
+            between NISQ experiments and that longer-term goal — the space I
+            want to work in as a software engineer moving into quantum research.
           </p>
         </div>
 
-        <div
-          style={{
-            backgroundColor: "white",
-            padding: "clamp(1.25rem, 3vw, 2rem)",
-            borderRadius: "8px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
-            marginBottom: "2rem",
-          }}
-        >
-          <h2
-            style={{
-              color: "#2c3e50",
-              fontSize: "clamp(1.2rem, 2.5vw, 1.5rem)",
-              marginTop: 0,
-              marginBottom: "1rem",
-              borderBottom: "2px solid #eee",
-              paddingBottom: "0.5rem",
-            }}
-          >
+        {/* Research interests */}
+        <div style={{ marginBottom: "3rem" }}>
+          <h2 style={{ ...sectionTitleStyle, marginBottom: "1.25rem" }}>
             Research interests
           </h2>
-
-          {researchInterests.map((interest, index) => (
-            <div
-              key={interest.title}
-              style={{
-                marginBottom:
-                  index === researchInterests.length - 1 ? 0 : "1.25rem",
-                paddingBottom:
-                  index === researchInterests.length - 1 ? 0 : "1.25rem",
-                borderBottom:
-                  index === researchInterests.length - 1
-                    ? "none"
-                    : "1px solid #eee",
-              }}
-            >
-              <h3
-                style={{
-                  margin: "0 0 0.4rem",
-                  color: "#2c3e50",
-                  fontSize: "1.05rem",
-                }}
-              >
-                {interest.title}
-              </h3>
-              <p
-                style={{
-                  margin: 0,
-                  color: "#5d6d7e",
-                  lineHeight: 1.65,
-                  fontSize: "0.95rem",
-                }}
-              >
-                {interest.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div
-          style={{
-            backgroundColor: "white",
-            padding: "clamp(1.25rem, 3vw, 2rem)",
-            borderRadius: "8px",
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
-          }}
-        >
-          <h2
+          <div
             style={{
-              color: "#2c3e50",
-              fontSize: "clamp(1.2rem, 2.5vw, 1.5rem)",
-              marginTop: 0,
-              marginBottom: "0.35rem",
-              borderBottom: "2px solid #eee",
-              paddingBottom: "0.5rem",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: "1.25rem",
             }}
           >
-            Blog
-          </h2>
+            {researchInterests.map((interest) => (
+              <article key={interest.title} style={cellStyle}>
+                <h3
+                  style={{
+                    margin: "0 0 0.75rem",
+                    color: "#222",
+                    fontSize: "1.1rem",
+                    fontWeight: 600,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {interest.title}
+                </h3>
+                <p
+                  style={{
+                    margin: 0,
+                    color: "#444",
+                    lineHeight: 1.65,
+                    fontSize: "0.95rem",
+                  }}
+                >
+                  {interest.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Blog */}
+        <div>
+          <h2 style={sectionTitleStyle}>Blog</h2>
           <p
             style={{
               color: "#7f8c8d",
-              marginTop: "0.75rem",
-              marginBottom: "1.5rem",
+              margin: "0 auto 1.5rem",
               fontSize: "0.95rem",
+              textAlign: "center",
+              maxWidth: "560px",
             }}
           >
             Short posts on hardware, foundations, and my research learning path.
           </p>
 
-          {blogPosts.map((post, index) => {
-            const isOpen = expandedPost === post.id;
-            return (
-              <article
-                key={post.id}
-                style={{
-                  marginBottom:
-                    index === blogPosts.length - 1 ? 0 : "1.5rem",
-                  paddingBottom:
-                    index === blogPosts.length - 1 ? 0 : "1.5rem",
-                  borderBottom:
-                    index === blogPosts.length - 1 ? "none" : "1px solid #eee",
-                }}
-              >
-                <p
-                  style={{
-                    margin: "0 0 0.35rem",
-                    fontSize: "0.85rem",
-                    color: "#7f8c8d",
-                  }}
-                >
-                  {new Date(post.date).toLocaleDateString("en-GB", {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                  })}
-                  {" · "}
-                  {post.category}
-                </p>
-                <h3
-                  style={{
-                    margin: "0 0 0.5rem",
-                    color: "#2c3e50",
-                    fontSize: "1.1rem",
-                  }}
-                >
-                  {post.title}
-                </h3>
-                <p
-                  style={{
-                    margin: "0 0 0.75rem",
-                    color: "#5d6d7e",
-                    lineHeight: 1.65,
-                    fontSize: "0.95rem",
-                  }}
-                >
-                  {post.excerpt}
-                </p>
-                {isOpen && (
-                  <div
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+              gap: "1.25rem",
+            }}
+          >
+            {blogPosts.map((post) => {
+              const isOpen = expandedPost === post.id;
+              return (
+                <article key={post.id} style={cellStyle}>
+                  <p
                     style={{
-                      marginBottom: "0.75rem",
-                      color: "#34495e",
-                      lineHeight: 1.7,
-                      fontSize: "0.95rem",
-                      whiteSpace: "pre-line",
+                      margin: "0 0 0.45rem",
+                      fontSize: "0.82rem",
+                      color: "#7f8c8d",
                     }}
                   >
-                    {post.body}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setExpandedPost(isOpen ? null : post.id)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: "#3498db",
-                    fontWeight: 500,
-                    cursor: "pointer",
-                    padding: 0,
-                    fontSize: "0.9rem",
-                  }}
-                >
-                  {isOpen ? "Show less" : "Read more"}
-                </button>
-              </article>
-            );
-          })}
+                    {new Date(post.date).toLocaleDateString("en-GB", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                    {" · "}
+                    {post.category}
+                  </p>
+                  <h3
+                    style={{
+                      margin: "0 0 0.65rem",
+                      color: "#222",
+                      fontSize: "1.1rem",
+                      fontWeight: 600,
+                      lineHeight: 1.35,
+                    }}
+                  >
+                    {post.title}
+                  </h3>
+                  <p
+                    style={{
+                      margin: "0 0 0.85rem",
+                      color: "#444",
+                      lineHeight: 1.65,
+                      fontSize: "0.95rem",
+                      flex: 1,
+                    }}
+                  >
+                    {post.excerpt}
+                  </p>
+                  {isOpen && (
+                    <div
+                      style={{
+                        marginBottom: "0.85rem",
+                        paddingTop: "0.85rem",
+                        borderTop: "1px solid #e5e5e5",
+                        color: "#333",
+                        lineHeight: 1.7,
+                        fontSize: "0.92rem",
+                        whiteSpace: "pre-line",
+                      }}
+                    >
+                      {post.body}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setExpandedPost(isOpen ? null : post.id)}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      color: "#0066cc",
+                      fontWeight: 500,
+                      cursor: "pointer",
+                      padding: 0,
+                      fontSize: "0.9rem",
+                      alignSelf: "flex-start",
+                      marginTop: "auto",
+                    }}
+                  >
+                    {isOpen ? "Show less" : "Read more →"}
+                  </button>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
