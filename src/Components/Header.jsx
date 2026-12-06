@@ -297,11 +297,11 @@ const Header = () => {
               </button>
               
               <Link
-                to="/portfolio"
-                style={navLinkStyle(location.pathname === '/portfolio')}
+                to="/projets"
+                style={navLinkStyle(location.pathname === '/projets' || location.pathname === '/portfolio')}
                 onClick={() => setShowProfileMenu(false)}
               >
-                Portfolio
+                Projets
               </Link>
               
               <Link 
@@ -505,12 +505,12 @@ const Header = () => {
             </button>
             
             <Link
-              to="/portfolio"
+              to="/projets"
               onClick={() => setIsMenuOpen(false)}
-              style={mobileNavLinkStyle(location.pathname === '/portfolio')}
+              style={mobileNavLinkStyle(location.pathname === '/projets' || location.pathname === '/portfolio')}
               className="mobile-menu-item"
             >
-              Portfolio
+              Projets
             </Link>
             
             <Link 

@@ -10,6 +10,7 @@ import Footer from "./Components/Footer";
 import Header from "./Components/Header";
 import Home from "./Components/Home";
 import Portfolio from "./Components/Portfolio";
+import Experience from "./Components/Experience";
 import Ressources from "./Components/Ressources";
 import Admin from "./Components/Admin";
 import ProjectDetail from "./Components/ProjectDetail";
@@ -115,6 +116,7 @@ const HomePage = ({ name, title }) => {
     <>
       <Home name={name} title={title} />
       <About />
+      <Experience />
     </>
   );
 };
@@ -130,7 +132,12 @@ const App = () => {
           </Layout>
         } />
         
-        {/* Portfolio */}
+        {/* Projets */}
+        <Route path="/projets" element={
+          <Layout>
+            <Portfolio />
+          </Layout>
+        } />
         <Route path="/portfolio" element={
           <Layout>
             <Portfolio />
