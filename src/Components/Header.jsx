@@ -622,7 +622,6 @@ const Header = () => {
               style={mobileNavLinkStyle(location.pathname === '/ressources')}
               className="mobile-menu-item"
             >
-              <span className="menu-icon">📚</span>
               Ressources
             </Link>
 
