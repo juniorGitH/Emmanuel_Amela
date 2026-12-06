@@ -9,7 +9,6 @@ import imgDeguelab from "../images/projects/deguelab.png";
 import imgBykmtvtion from "../images/projects/bykmtvtion.png";
 import imgYsc from "../images/projects/ysc.png";
 import imgNessa from "../images/projects/nessa.png";
-import imgBazaargo from "../images/projects/bazaargo.png";
 import imgFallback from "../images/design-desk.jpeg";
 
 const cellStyle = {
@@ -64,11 +63,12 @@ const projectList = [
     image: imgNessa,
   },
   {
-    title: "Bazaargo",
+    title: "Bazargo",
     description:
-      "Commerce / marketplace web project for Bazaargo — catalog and online selling experience.",
-    url: "https://bazaargo.com",
-    image: imgBazaargo,
+      "Commerce / marketplace web project for Bazargo — catalog and online selling experience. Not deployed yet.",
+    url: null,
+    image: imgFallback,
+    status: "En cours — pas encore déployé",
   },
   {
     title: "Accounting Application — CompaPlus",
@@ -152,12 +152,28 @@ const Portfolio = () => {
         >
           {projectList.map((project) => (
             <article key={project.title} style={cellStyle}>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ display: "block", lineHeight: 0 }}
-              >
+              {project.url ? (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: "block", lineHeight: 0 }}
+                >
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    style={{
+                      width: "100%",
+                      height: "180px",
+                      objectFit: "cover",
+                      objectPosition: "top center",
+                      display: "block",
+                      backgroundColor: "#e8e8e8",
+                    }}
+                  />
+                </a>
+              ) : (
                 <img
                   src={project.image}
                   alt={`${project.title} preview`}
@@ -171,7 +187,7 @@ const Portfolio = () => {
                     backgroundColor: "#e8e8e8",
                   }}
                 />
-              </a>
+              )}
 
               <div
                 style={{
@@ -181,12 +197,26 @@ const Portfolio = () => {
                   flex: 1,
                 }}
               >
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: "none", color: "#222" }}
-                >
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: "none", color: "#222" }}
+                  >
+                    <h3
+                      style={{
+                        marginTop: 0,
+                        marginBottom: "0.65rem",
+                        fontSize: "1.15rem",
+                        lineHeight: 1.3,
+                        fontWeight: 600,
+                      }}
+                    >
+                      {project.title}
+                    </h3>
+                  </a>
+                ) : (
                   <h3
                     style={{
                       marginTop: 0,
@@ -194,11 +224,25 @@ const Portfolio = () => {
                       fontSize: "1.15rem",
                       lineHeight: 1.3,
                       fontWeight: 600,
+                      color: "#222",
                     }}
                   >
                     {project.title}
                   </h3>
-                </a>
+                )}
+
+                {project.status ? (
+                  <p
+                    style={{
+                      margin: "0 0 0.5rem",
+                      fontSize: "0.82rem",
+                      color: "#7f8c8d",
+                    }}
+                  >
+                    {project.status}
+                  </p>
+                ) : null}
+
                 <p
                   style={{
                     fontSize: "0.95rem",
@@ -211,21 +255,35 @@ const Portfolio = () => {
                   {project.description}
                 </p>
 
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-block",
-                    marginTop: "1rem",
-                    fontSize: "0.9rem",
-                    color: "#0066cc",
-                    fontWeight: 500,
-                    textDecoration: "none",
-                  }}
-                >
-                  View project →
-                </a>
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-block",
+                      marginTop: "1rem",
+                      fontSize: "0.9rem",
+                      color: "#0066cc",
+                      fontWeight: 500,
+                      textDecoration: "none",
+                    }}
+                  >
+                    View project →
+                  </a>
+                ) : (
+                  <span
+                    style={{
+                      display: "inline-block",
+                      marginTop: "1rem",
+                      fontSize: "0.9rem",
+                      color: "#7f8c8d",
+                      fontWeight: 500,
+                    }}
+                  >
+                    Bientôt en ligne
+                  </span>
+                )}
               </div>
             </article>
           ))}
