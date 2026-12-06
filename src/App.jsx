@@ -115,8 +115,8 @@ const HomePage = ({ name, title }) => {
   return (
     <>
       <Home name={name} title={title} />
-      <About />
       <Experience />
+      <About />
     </>
   );
 };
