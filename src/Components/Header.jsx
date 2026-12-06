@@ -14,13 +14,10 @@ const Header = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [isLoginMode, setIsLoginMode] = useState(true);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [authData, setAuthData] = useState({
     email: "",
-    password: "",
-    name: "",
-    userType: "client"
+    password: ""
   });
   const [currentUser, setCurrentUser] = useState(null);
   
@@ -129,48 +126,30 @@ const Header = () => {
     document.body.removeChild(link);
   };
 
-  // Gestion de l'authentification
+  // Connexion admin uniquement
   const handleAuth = (e) => {
     e.preventDefault();
-    
-    if (isLoginMode) {
-      const users = JSON.parse(localStorage.getItem('users') || '[]');
-      const user = users.find(u => 
-        u.email === authData.email && u.password === authData.password
-      );
-      
-      if (user) {
-        setCurrentUser(user);
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        setShowAuthModal(false);
-        setAuthData({ email: "", password: "", name: "", userType: "client" });
-        navigate(user.userType === 'admin' ? '/admin' : '/dashboard');
-      } else {
-        alert("Identifiants incorrects. Inscrivez-vous si vous n'avez pas de compte.");
-      }
-    } else {
-      const users = JSON.parse(localStorage.getItem('users') || '[]');
-      
-      if (users.find(u => u.email === authData.email)) {
-        alert("Cet email est déjà utilisé. Connectez-vous ou utilisez un autre email.");
-        return;
-      }
-      
-      const newUser = {
-        id: Date.now(),
-        ...authData,
-        createdAt: new Date().toISOString(),
-        projects: []
-      };
-      
-      const updatedUsers = [...users, newUser];
-      localStorage.setItem('users', JSON.stringify(updatedUsers));
-      setCurrentUser(newUser);
-      localStorage.setItem('currentUser', JSON.stringify(newUser));
-      setShowAuthModal(false);
-      setAuthData({ email: "", password: "", name: "", userType: "client" });
-      navigate(newUser.userType === 'admin' ? '/admin' : '/dashboard');
+
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const user = users.find(u =>
+      u.email === authData.email && u.password === authData.password
+    );
+
+    if (!user) {
+      alert("Identifiants incorrects.");
+      return;
     }
+
+    if (user.userType !== 'admin') {
+      alert("Accès réservé à l'administrateur.");
+      return;
+    }
+
+    setCurrentUser(user);
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    setShowAuthModal(false);
+    setAuthData({ email: "", password: "" });
+    navigate('/admin');
   };
 
   // Gestion de la déconnexion
@@ -178,9 +157,8 @@ const Header = () => {
     setCurrentUser(null);
     localStorage.removeItem('currentUser');
     setShowProfileMenu(false);
-    if (location.pathname === '/dashboard' || location.pathname === '/admin' || 
-        location.pathname === '/mentoring' || location.pathname === '/projects' || 
-        location.pathname === '/profile') {
+    if (location.pathname === '/admin' || location.pathname === '/projects' ||
+        location.pathname.startsWith('/project')) {
       navigate('/');
     }
   };
@@ -381,76 +359,29 @@ const Header = () => {
                       <div className="profile-menu-header">
                         <div className="profile-name">{currentUser.name}</div>
                         <div className="profile-email">{currentUser.email}</div>
-                        <div className="profile-type">
-                          {currentUser.userType === 'admin' ? 'Administrateur' : 'Client'}
-                        </div>
+                        <div className="profile-type">Administrateur</div>
                       </div>
                       
                       <div className="profile-menu-items">
-                        {currentUser.userType === 'client' ? (
-                          <>
-                            <button
-                              onClick={() => {
-                                navigate('/dashboard');
-                                setShowProfileMenu(false);
-                              }}
-                              style={profileMenuItemStyle}
-                              className="profile-menu-item"
-                            >
-                              <span>📊</span>
-                              <span>Mon Tableau de Bord</span>
-                            </button>
-                            <button
-                              onClick={() => {
-                                navigate('/mentoring');
-                                setShowProfileMenu(false);
-                              }}
-                              style={profileMenuItemStyle}
-                              className="profile-menu-item"
-                            >
-                              <span>👨‍🏫</span>
-                              <span>Mentorat</span>
-                            </button>
-                          </>
-                        ) : (
-                          <>
-                            <button
-                              onClick={() => {
-                                navigate('/admin');
-                                setShowProfileMenu(false);
-                              }}
-                              style={profileMenuItemStyle}
-                              className="profile-menu-item"
-                            >
-                              <span>⚙️</span>
-                              <span>Administration</span>
-                            </button>
-                            <button
-                              onClick={() => {
-                                navigate('/projects');
-                                setShowProfileMenu(false);
-                              }}
-                              style={profileMenuItemStyle}
-                              className="profile-menu-item"
-                            >
-                              <span>📁</span>
-                              <span>Projets</span>
-                            </button>
-                          </>
-                        )}
-                        
-                        <div className="menu-divider"></div>
-                        
                         <button
                           onClick={() => {
-                            navigate('/profile');
+                            navigate('/admin');
                             setShowProfileMenu(false);
                           }}
                           style={profileMenuItemStyle}
                           className="profile-menu-item"
                         >
-                          <span>👤</span>
-                          <span>Profile</span>
+                          Administration
+                        </button>
+                        <button
+                          onClick={() => {
+                            navigate('/projects');
+                            setShowProfileMenu(false);
+                          }}
+                          style={profileMenuItemStyle}
+                          className="profile-menu-item"
+                        >
+                          Projets
                         </button>
                       </div>
                       
@@ -459,8 +390,7 @@ const Header = () => {
                           onClick={handleLogout}
                           className="logout-button"
                         >
-                          <span>🚪</span>
-                          <span>Déconnexion</span>
+                          Déconnexion
                         </button>
                       </div>
                     </div>
@@ -469,26 +399,12 @@ const Header = () => {
               ) : (
                 <div className="auth-buttons">
                   <button
-                    onClick={() => {
-                      setShowAuthModal(true);
-                      setIsLoginMode(true);
-                    }}
+                    onClick={() => setShowAuthModal(true)}
                     style={buttonStyle('primary', 'medium')}
                     className="auth-btn"
                     aria-label="Se connecter"
                   >
                     Connexion
-                  </button>
-                  <button
-                    onClick={() => {
-                      setShowAuthModal(true);
-                      setIsLoginMode(false);
-                    }}
-                    style={buttonStyle('success', 'medium')}
-                    className="auth-btn"
-                    aria-label="S'inscrire"
-                  >
-                    Inscription
                   </button>
                 </div>
               )}
@@ -513,26 +429,11 @@ const Header = () => {
             {!currentUser && (
               <div className="mobile-auth-buttons">
                 <button
-                  onClick={() => {
-                    setShowAuthModal(true);
-                    setIsLoginMode(true);
-                  }}
+                  onClick={() => setShowAuthModal(true)}
                   className="mobile-auth-btn login-btn"
                   aria-label="Se connecter"
                 >
-                  <span className="btn-icon">🔑</span>
                   <span className="btn-text">Connexion</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setShowAuthModal(true);
-                    setIsLoginMode(false);
-                  }}
-                  className="mobile-auth-btn signup-btn"
-                  aria-label="S'inscrire"
-                >
-                  <span className="btn-icon">📝</span>
-                  <span className="btn-text">Inscription</span>
                 </button>
               </div>
             )}
@@ -582,9 +483,7 @@ const Header = () => {
                 <div className="mobile-user-details">
                   <div className="mobile-user-name">{currentUser.name}</div>
                   <div className="mobile-user-email">{currentUser.email}</div>
-                  <div className="mobile-user-type">
-                    {currentUser.userType === 'admin' ? 'Administrateur' : 'Client'}
-                  </div>
+                  <div className="mobile-user-type">Administrateur</div>
                 </div>
               </div>
             )}
@@ -594,7 +493,6 @@ const Header = () => {
               style={mobileNavLinkStyle(location.pathname === '/' && !location.hash)}
               className="mobile-menu-item"
             >
-              <span className="menu-icon">🏠</span>
               Accueil
             </button>
             
@@ -603,7 +501,6 @@ const Header = () => {
               style={mobileNavLinkStyle(false)}
               className="mobile-menu-item"
             >
-              <span className="menu-icon">ℹ️</span>
               À propos
             </button>
             
@@ -612,7 +509,6 @@ const Header = () => {
               style={mobileNavLinkStyle(false)}
               className="mobile-menu-item"
             >
-              <span className="menu-icon">🎨</span>
               Portfolio
             </button>
             
@@ -634,70 +530,31 @@ const Header = () => {
               Research & Blog
             </Link>
 
-            {/* Bouton CV dans le menu mobile (texte complet) */}
             <button
               onClick={handleCVDownload}
               style={mobileNavLinkStyle(false)}
               className="mobile-menu-item"
             >
-              <span className="menu-icon">📄</span>
               Télécharger mon CV
             </button>
 
-            {currentUser && (
+            {currentUser && currentUser.userType === 'admin' && (
               <>
-                {currentUser.userType === 'admin' ? (
-                  <>
-                    <Link 
-                      to="/admin" 
-                      onClick={() => setIsMenuOpen(false)}
-                      style={mobileNavLinkStyle(location.pathname === '/admin')}
-                      className="mobile-menu-item"
-                    >
-                      <span className="menu-icon">⚙️</span>
-                      Administration
-                    </Link>
-                    <Link 
-                      to="/projects" 
-                      onClick={() => setIsMenuOpen(false)}
-                      style={mobileNavLinkStyle(location.pathname === '/projects')}
-                      className="mobile-menu-item"
-                    >
-                      <span className="menu-icon">📁</span>
-                      Projets Clients
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <Link 
-                      to="/dashboard" 
-                      onClick={() => setIsMenuOpen(false)}
-                      style={mobileNavLinkStyle(location.pathname === '/dashboard')}
-                      className="mobile-menu-item"
-                    >
-                      <span className="menu-icon">📊</span>
-                      Mon Tableau de Bord
-                    </Link>
-                    <Link 
-                      to="/mentoring" 
-                      onClick={() => setIsMenuOpen(false)}
-                      style={mobileNavLinkStyle(location.pathname === '/mentoring')}
-                      className="mobile-menu-item"
-                    >
-                      <span className="menu-icon">👨‍🏫</span>
-                      Mentorat
-                    </Link>
-                  </>
-                )}
-                
                 <Link 
-                  to="/profile" 
+                  to="/admin" 
                   onClick={() => setIsMenuOpen(false)}
-                  style={mobileNavLinkStyle(location.pathname === '/profile')}
+                  style={mobileNavLinkStyle(location.pathname === '/admin')}
                   className="mobile-menu-item"
                 >
-                  <span className="menu-icon">👤</span>
-                  Profil
+                  Administration
+                </Link>
+                <Link 
+                  to="/projects" 
+                  onClick={() => setIsMenuOpen(false)}
+                  style={mobileNavLinkStyle(location.pathname === '/projects')}
+                  className="mobile-menu-item"
+                >
+                  Projets
                 </Link>
                 
                 <div className="mobile-menu-footer">
@@ -705,7 +562,6 @@ const Header = () => {
                     onClick={handleLogout}
                     className="mobile-logout-btn"
                   >
-                    <span>🚪</span>
                     Déconnexion
                   </button>
                 </div>
@@ -715,18 +571,18 @@ const Header = () => {
         )}
       </header>
 
-      {/* Modal d'authentification */}
+      {/* Modal de connexion admin */}
       {showAuthModal && (
         <div className="auth-modal-overlay" onClick={(e) => {
           if (e.target === e.currentTarget) setShowAuthModal(false);
         }}>
           <div className="auth-modal">
             <div className="auth-modal-header">
-              <h3>{isLoginMode ? "Connexion" : "Inscription"}</h3>
+              <h3>Connexion</h3>
               <button
                 onClick={() => {
                   setShowAuthModal(false);
-                  setAuthData({ email: "", password: "", name: "", userType: "client" });
+                  setAuthData({ email: "", password: "" });
                 }}
                 className="modal-close-btn"
                 aria-label="Fermer"
@@ -735,35 +591,7 @@ const Header = () => {
               </button>
             </div>
             
-            <div className="auth-toggle">
-              <button
-                onClick={() => setIsLoginMode(true)}
-                className={isLoginMode ? 'active' : ''}
-              >
-                Connexion
-              </button>
-              <button
-                onClick={() => setIsLoginMode(false)}
-                className={!isLoginMode ? 'active' : ''}
-              >
-                Inscription
-              </button>
-            </div>
-            
             <form onSubmit={handleAuth} className="auth-form">
-              {!isLoginMode && (
-                <div className="form-group">
-                  <label>Nom complet</label>
-                  <input
-                    type="text"
-                    value={authData.name}
-                    onChange={(e) => setAuthData({...authData, name: e.target.value})}
-                    placeholder="Votre nom"
-                    required={!isLoginMode}
-                  />
-                </div>
-              )}
-              
               <div className="form-group">
                 <label>Email</label>
                 <input
@@ -781,40 +609,15 @@ const Header = () => {
                   type="password"
                   value={authData.password}
                   onChange={(e) => setAuthData({...authData, password: e.target.value})}
-                  placeholder={isLoginMode ? "Votre mot de passe" : "Créez un mot de passe"}
+                  placeholder="Votre mot de passe"
                   required
                 />
               </div>
               
-              {!isLoginMode && (
-                <div className="form-group">
-                  <label>Type de compte</label>
-                  <select
-                    value={authData.userType}
-                    onChange={(e) => setAuthData({...authData, userType: e.target.value})}
-                  >
-                    <option value="client">Client (suivi de projet)</option>
-                    <option value="admin">Administrateur (réservé)</option>
-                  </select>
-                  {authData.userType === 'admin' && (
-                    <p className="form-note">
-                      Note: Ce type de compte est réservé à l'administrateur.
-                    </p>
-                  )}
-                </div>
-              )}
-              
               <button type="submit" className="auth-submit-btn">
-                {isLoginMode ? "Se connecter" : "S'inscrire"}
+                Se connecter
               </button>
             </form>
-            
-            <p className="auth-switch">
-              {isLoginMode ? "Pas encore de compte ? " : "Déjà un compte ? "}
-              <button onClick={() => setIsLoginMode(!isLoginMode)}>
-                {isLoginMode ? "Inscrivez-vous" : "Connectez-vous"}
-              </button>
-            </p>
           </div>
         </div>
       )}

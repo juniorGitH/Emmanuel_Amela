@@ -43,7 +43,7 @@ const Admin = () => {
     
     const user = JSON.parse(savedUser);
     if (user.userType !== 'admin') {
-      navigate('/dashboard');
+      navigate('/');
       return;
     }
     

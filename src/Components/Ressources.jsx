@@ -318,7 +318,7 @@ const Ressources = () => {
           }}
         >
           <h3 style={{ color: "#2c3e50", marginBottom: "0.75rem" }}>
-            Vous souhaitez plus de ressources ?
+            Proposer une ressource
           </h3>
           <p
             style={{
@@ -330,63 +330,26 @@ const Ressources = () => {
               lineHeight: 1.6,
             }}
           >
-            Connectez-vous pour accéder à plus de fonctionnalités, poser vos
-            questions et échanger avec d&apos;autres développeurs.
+            Vous avez un tutoriel, un package ou un article utile à partager ?
+            Envoyez-moi un message.
           </p>
 
-          <div
+          <a
+            href="mailto:Emmanuel.Amela@studentambassadors.com"
             style={{
-              display: "flex",
-              gap: "1rem",
-              justifyContent: "center",
-              flexWrap: "wrap",
+              backgroundColor: "#3498db",
+              color: "white",
+              border: "none",
+              padding: "0.75rem 1.4rem",
+              borderRadius: "5px",
+              fontSize: "1rem",
+              fontWeight: 500,
+              textDecoration: "none",
+              display: "inline-block",
             }}
           >
-            <button
-              type="button"
-              onClick={() => {
-                const user = localStorage.getItem("currentUser");
-                if (user) {
-                  alert(
-                    "Vous êtes déjà connecté ! Accédez à votre tableau de bord pour plus de fonctionnalités."
-                  );
-                } else {
-                  alert(
-                    "Connectez-vous ou inscrivez-vous pour accéder à toutes les fonctionnalités."
-                  );
-                }
-              }}
-              style={{
-                backgroundColor: "#3498db",
-                color: "white",
-                border: "none",
-                padding: "0.75rem 1.4rem",
-                borderRadius: "5px",
-                cursor: "pointer",
-                fontSize: "1rem",
-                fontWeight: 500,
-              }}
-            >
-              Rejoindre la communauté
-            </button>
-
-            <a
-              href="mailto:contact@emmanuelamela.com"
-              style={{
-                backgroundColor: "transparent",
-                color: "#3498db",
-                border: "1px solid #3498db",
-                padding: "0.75rem 1.4rem",
-                borderRadius: "5px",
-                fontSize: "1rem",
-                fontWeight: 500,
-                textDecoration: "none",
-                display: "inline-block",
-              }}
-            >
-              Proposer une ressource
-            </a>
-          </div>
+            Me contacter
+          </a>
         </div>
       </div>
     </section>

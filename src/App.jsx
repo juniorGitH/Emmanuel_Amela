@@ -12,14 +12,9 @@ import Home from "./Components/Home";
 import Portfolio from "./Components/Portfolio";
 import Ressources from "./Components/Ressources";
 import Admin from "./Components/Admin";
-import Dashboard from "./Components/Dashboard";
 import ProjectDetail from "./Components/ProjectDetail";
 import ProjectView from "./Components/ProjectView";
-import NewProject from "./Components/NewProject";
 import ProjectsList from "./Components/ProjectsList";
-import Mentoring from "./Components/Mentoring";
-import ScheduleMentoring from "./Components/ScheduleMentoring";
-import ClientProfile from "./Components/ClientProfile";
 import MentionsLegales from "./Components/MentionsLegales";
 import ConditionsGeneralesUtilisation from "./Components/ConditionsGeneralesUtilisation";
 import PolitiqueProtectionDonneesPersonnelles from "./Components/PolitiqueProtectionDonneesPersonnelles";
@@ -157,31 +152,17 @@ const App = () => {
           </Layout>
         } />
         
-        {/* Tableau de bord client */}
-        <Route path="/dashboard" element={
-          <Layout>
-            <Dashboard />
-          </Layout>
-        } />
-        
-        {/* Détail d'un projet - Ancienne version */}
+        {/* Détail d'un projet */}
         <Route path="/project/:id" element={
           <Layout>
             <ProjectDetail />
           </Layout>
         } />
         
-        {/* Vue détaillée d'un projet - Nouvelle version améliorée */}
+        {/* Vue détaillée d'un projet */}
         <Route path="/project-view/:id" element={
           <Layout>
             <ProjectView />
-          </Layout>
-        } />
-        
-        {/* Nouveau projet */}
-        <Route path="/new-project" element={
-          <Layout>
-            <NewProject />
           </Layout>
         } />
         
@@ -189,27 +170,6 @@ const App = () => {
         <Route path="/projects" element={
           <Layout>
             <ProjectsList />
-          </Layout>
-        } />
-        
-        {/* Mentorat */}
-        <Route path="/mentoring" element={
-          <Layout>
-            <Mentoring />
-          </Layout>
-        } />
-        
-        {/* Planification de mentorat */}
-        <Route path="/schedule-mentoring" element={
-          <Layout>
-            <ScheduleMentoring />
-          </Layout>
-        } />
-        
-        {/* Profil client */}
-        <Route path="/profile" element={
-          <Layout>
-            <ClientProfile />
           </Layout>
         } />
 

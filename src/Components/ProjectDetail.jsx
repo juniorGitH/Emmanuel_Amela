@@ -23,7 +23,7 @@ const ProjectDetail = () => {
     setTimeout(() => {
       if (!foundProject) {
         alert("Projet non trouvé");
-        navigate('/dashboard');
+        navigate('/admin');
         return;
       }
       setProject(foundProject);

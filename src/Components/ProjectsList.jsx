@@ -112,7 +112,7 @@ const ProjectsList = () => {
         <h2>Accès non autorisé</h2>
         <p>Cette page est réservée aux administrateurs.</p>
         <button
-          onClick={() => navigate('/dashboard')}
+          onClick={() => navigate('/admin')}
           style={{
             backgroundColor: "#3498db",
             color: "white",
