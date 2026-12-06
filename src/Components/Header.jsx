@@ -632,7 +632,6 @@ const Header = () => {
               style={mobileNavLinkStyle(location.pathname === '/research-blog')}
               className="mobile-menu-item"
             >
-              <span className="menu-icon">⚛️</span>
               Research & Blog
             </Link>
 
