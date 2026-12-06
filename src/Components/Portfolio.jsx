@@ -4,12 +4,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-import imgHad from "../images/projects/had.jpg";
-import imgDeguelab from "../images/projects/deguelab.jpg";
-import imgBykmtvtion from "../images/projects/bykmtvtion.jpg";
-import imgYsc from "../images/projects/ysc.jpg";
-import imgNessa from "../images/projects/nessa.jpg";
-import imgBazaargo from "../images/projects/bazaargo.jpg";
+import imgHad from "../images/projects/had.png";
+import imgDeguelab from "../images/projects/deguelab.png";
+import imgBykmtvtion from "../images/projects/bykmtvtion.png";
+import imgYsc from "../images/projects/ysc.png";
+import imgNessa from "../images/projects/nessa.png";
+import imgBazaargo from "../images/projects/bazaargo.png";
 import imgFallback from "../images/design-desk.jpeg";
 
 const cellStyle = {
