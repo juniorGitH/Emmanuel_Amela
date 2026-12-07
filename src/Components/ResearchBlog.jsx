@@ -331,12 +331,20 @@ const ResearchBlog = () => {
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
               gap: "1.25rem",
+              alignItems: "start",
             }}
           >
             {blogPosts.map((post) => {
               const isOpen = expandedPost === post.id;
               return (
-                <article key={post.id} style={cellStyle}>
+                <article
+                  key={post.id}
+                  style={{
+                    ...cellStyle,
+                    height: "auto",
+                    alignSelf: "start",
+                  }}
+                >
                   <p
                     style={{
                       margin: "0 0 0.45rem",
@@ -369,7 +377,6 @@ const ResearchBlog = () => {
                       color: "#444",
                       lineHeight: 1.65,
                       fontSize: "0.95rem",
-                      flex: 1,
                     }}
                   >
                     {post.excerpt}
@@ -401,7 +408,6 @@ const ResearchBlog = () => {
                       padding: 0,
                       fontSize: "0.9rem",
                       alignSelf: "flex-start",
-                      marginTop: "auto",
                     }}
                   >
                     {isOpen ? "Show less" : "Read more →"}
