@@ -15,7 +15,6 @@ import imgMlsa from "../images/projects/mlsa.png";
 import imgMlsaLinkedin from "../images/projects/mlsa-linkedin.png";
 import imgWorkshopDotnet from "../images/projects/workshop-dotnet.png";
 import imgHackathonNyuad from "../images/projects/hackathon-nyuad.png";
-import imgFallback from "../images/design-desk.jpeg";
 
 const cellStyle = {
   backgroundColor: "#f9f9f9",
