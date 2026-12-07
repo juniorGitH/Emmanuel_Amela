@@ -26,30 +26,6 @@ const sectionTitleStyle = {
 
 const defaultResources = [
   {
-    id: 101,
-    title: "Notes on NISQ limits and hybrid classical–quantum pipelines",
-    description:
-      "Working notes on where noisy intermediate-scale quantum devices can still help, and how classical HPC should wrap them. Draft for a future scientific article.",
-    type: "scientific",
-    category: "Quantum computing",
-    status: "draft",
-    date: "2026-11-15T00:00:00.000Z",
-    author: "Emmanuel AMELA",
-    link: "",
-  },
-  {
-    id: 102,
-    title: "From gates to logical qubits: a software engineer’s reading of QEC progress",
-    description:
-      "Survey-style article in preparation on surface-code milestones (2023–2026), physical vs logical metrics, and implications for quantum software tooling.",
-    type: "scientific",
-    category: "Quantum error correction",
-    status: "in-progress",
-    date: "2026-12-01T00:00:00.000Z",
-    author: "Emmanuel AMELA",
-    link: "",
-  },
-  {
     id: 1,
     title: "qwen-coder-agent",
     description:
@@ -80,6 +56,8 @@ const legacyPlaceholderTitles = [
   "Package NPM: utils-js",
   "Snippet: Hook useFetch personnalisé",
   "Optimisation des performances en React",
+  "Notes on NISQ limits and hybrid classical–quantum pipelines",
+  "From gates to logical qubits: a software engineer’s reading of QEC progress",
 ];
 
 const statusLabel = (status) => {
@@ -128,15 +106,12 @@ const Ressources = () => {
     const savedResources = localStorage.getItem("adminResources");
     let list = savedResources ? JSON.parse(savedResources) : [];
 
-    // Drop old demo placeholders and keep scientific drafts / real entries
+    // Drop old demo placeholders; keep only real entries
     list = list.filter(
       (r) => !legacyPlaceholderTitles.includes(r.title)
     );
 
-    const developedDefaults = defaultResources.filter(
-      (r) => r.type === "project"
-    );
-    for (const project of developedDefaults) {
+    for (const project of defaultResources) {
       const alreadyThere = list.some(
         (r) => r.link === project.link || r.title === project.title
       );
@@ -147,14 +122,6 @@ const Ressources = () => {
 
     if (!list.length) {
       list = defaultResources;
-    } else {
-      const hasScientific = list.some((r) => r.type === "scientific");
-      if (!hasScientific) {
-        const scientificDefaults = defaultResources.filter(
-          (r) => r.type === "scientific"
-        );
-        list = [...scientificDefaults, ...list];
-      }
     }
 
     localStorage.setItem("adminResources", JSON.stringify(list));
@@ -311,7 +278,7 @@ const Ressources = () => {
               marginBottom: "0.75rem",
             }}
           >
-            Resources, tutorials &amp; scientific articles
+            Resources &amp; open-source projects
           </h1>
           <p
             style={{
@@ -322,8 +289,9 @@ const Ressources = () => {
               lineHeight: 1.65,
             }}
           >
-            Open-source projects I built, plus scientific writing — including
-            drafts and work in progress, not only published papers.
+            Projects I built and shared. I also follow quantum computing and
+            related research with interest — published scientific articles will
+            appear here when they exist.
           </p>
 
           <Link
@@ -515,7 +483,7 @@ const Ressources = () => {
               fontSize: "1.2rem",
             }}
           >
-            Suggest a resource or discuss a paper
+            Suggest a resource
           </h3>
           <p
             style={{
@@ -525,8 +493,7 @@ const Ressources = () => {
               lineHeight: 1.65,
             }}
           >
-            Have a tutorial idea, or feedback on a scientific draft? Send me a
-            message.
+            Have a project idea or something useful to share? Send me a message.
           </p>
 
           <a
