@@ -14,7 +14,7 @@ import imgCompaplus from "../images/projects/compaplus.png";
 import imgMlsa from "../images/projects/mlsa.png";
 import imgMlsaLinkedin from "../images/projects/mlsa-linkedin.png";
 import imgWorkshopDotnet from "../images/projects/workshop-dotnet.png";
-import imgHackathonNyuad from "../images/projects/hackathon-nyuad.png";
+import imgHackathonNyuad from "../images/projects/hackathon-nyuad.jpg";
 
 const cellStyle = {
   backgroundColor: "#f9f9f9",
