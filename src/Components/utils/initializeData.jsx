@@ -36,34 +36,28 @@ export const initializeData = () => {
     const demoResources = [
       {
         id: 1,
-        title: "Guide complet React Hooks",
-        description: "Tout ce que vous devez savoir sur les hooks React, avec des exemples pratiques et des cas d'utilisation avancés.",
-        type: "tutorial",
-        category: "React",
-        date: new Date().toISOString(),
+        title: "qwen-coder-agent",
+        description:
+          "Agent de code local en CLI, inspiré de Cursor CLI. Propulsé par Qwen2.5-Coder via llama.cpp pour poser des questions, planifier et modifier des fichiers directement depuis le terminal (modes ask / plan / agent).",
+        type: "project",
+        category: "AI · Python",
+        date: "2026-11-30T00:00:00.000Z",
         author: "Emmanuel AMELA",
-        status: "published"
+        status: "published",
+        link: "https://github.com/juniorGitH/qwen-coder-agent",
       },
       {
         id: 2,
-        title: "Package NPM: utils-js",
-        description: "Collection d'utilitaires JavaScript réutilisables pour les projets modernes.",
-        type: "package",
-        category: "JavaScript",
-        date: new Date().toISOString(),
+        title: "EPL Analytics",
+        description:
+          "Suite Python pour l’analyse des notes étudiants : bibliothèque réutilisable, CLI et dashboard Streamlit (statistiques, visualisations, export CSV/Excel). Installable via PyPI (`epl-analytics`).",
+        type: "project",
+        category: "Data · Python",
+        date: "2026-11-30T00:00:00.000Z",
         author: "Emmanuel AMELA",
-        status: "published"
+        status: "published",
+        link: "https://github.com/juniorGitH/epl-analytics",
       },
-      {
-        id: 3,
-        title: "Snippet: Hook useFetch personnalisé",
-        description: "Hook React pour gérer les appels API avec gestion d'état (loading, error, data).",
-        type: "snippet",
-        category: "React",
-        date: new Date().toISOString(),
-        author: "Emmanuel AMELA",
-        status: "published"
-      }
     ];
     
     localStorage.setItem('adminResources', JSON.stringify(demoResources));

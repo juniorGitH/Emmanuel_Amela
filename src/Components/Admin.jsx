@@ -352,6 +352,7 @@ const Admin = () => {
                     }}
                   >
                     <option value="scientific">Article scientifique</option>
+                    <option value="project">Projet open-source</option>
                     <option value="tutorial">Tutoriel</option>
                     <option value="package">Package NPM</option>
                     <option value="snippet">Snippet de code</option>

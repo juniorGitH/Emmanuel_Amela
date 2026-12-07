@@ -51,46 +51,35 @@ const defaultResources = [
   },
   {
     id: 1,
-    title: "Guide complet React Hooks",
+    title: "qwen-coder-agent",
     description:
-      "Tout ce que vous devez savoir sur les hooks React, avec des exemples pratiques",
-    type: "tutorial",
-    category: "React",
+      "Agent de code local en CLI, inspiré de Cursor CLI. Propulsé par Qwen2.5-Coder via llama.cpp pour poser des questions, planifier et modifier des fichiers directement depuis le terminal (modes ask / plan / agent).",
+    type: "project",
+    category: "AI · Python",
     status: "published",
-    date: new Date().toISOString(),
+    date: "2026-11-30T00:00:00.000Z",
     author: "Emmanuel AMELA",
+    link: "https://github.com/juniorGitH/qwen-coder-agent",
   },
   {
     id: 2,
-    title: "Package NPM: utils-js",
-    description: "Collection d'utilitaires JavaScript réutilisables",
-    type: "package",
-    category: "JavaScript",
-    status: "published",
-    date: new Date().toISOString(),
-    author: "Emmanuel AMELA",
-  },
-  {
-    id: 3,
-    title: "Snippet: Hook useFetch personnalisé",
-    description: "Hook React pour gérer les appels API avec gestion d'état",
-    type: "snippet",
-    category: "React",
-    status: "published",
-    date: new Date().toISOString(),
-    author: "Emmanuel AMELA",
-  },
-  {
-    id: 4,
-    title: "Optimisation des performances en React",
+    title: "EPL Analytics",
     description:
-      "Techniques avancées pour améliorer les performances de vos applications React",
-    type: "article",
-    category: "React",
+      "Suite Python pour l’analyse des notes étudiants : bibliothèque réutilisable, CLI et dashboard Streamlit (statistiques, visualisations, export CSV/Excel). Installable via PyPI (`epl-analytics`).",
+    type: "project",
+    category: "Data · Python",
     status: "published",
-    date: new Date().toISOString(),
+    date: "2026-11-30T00:00:00.000Z",
     author: "Emmanuel AMELA",
+    link: "https://github.com/juniorGitH/epl-analytics",
   },
+];
+
+const legacyPlaceholderTitles = [
+  "Guide complet React Hooks",
+  "Package NPM: utils-js",
+  "Snippet: Hook useFetch personnalisé",
+  "Optimisation des performances en React",
 ];
 
 const statusLabel = (status) => {
@@ -112,6 +101,8 @@ const typeLabel = (type) => {
   switch (type) {
     case "scientific":
       return "Scientific article";
+    case "project":
+      return "Open-source project";
     case "tutorial":
       return "Tutorial";
     case "package":
@@ -137,9 +128,25 @@ const Ressources = () => {
     const savedResources = localStorage.getItem("adminResources");
     let list = savedResources ? JSON.parse(savedResources) : [];
 
+    // Drop old demo placeholders and keep scientific drafts / real entries
+    list = list.filter(
+      (r) => !legacyPlaceholderTitles.includes(r.title)
+    );
+
+    const developedDefaults = defaultResources.filter(
+      (r) => r.type === "project"
+    );
+    for (const project of developedDefaults) {
+      const alreadyThere = list.some(
+        (r) => r.link === project.link || r.title === project.title
+      );
+      if (!alreadyThere) {
+        list = [...list, project];
+      }
+    }
+
     if (!list.length) {
       list = defaultResources;
-      localStorage.setItem("adminResources", JSON.stringify(list));
     } else {
       const hasScientific = list.some((r) => r.type === "scientific");
       if (!hasScientific) {
@@ -147,10 +154,10 @@ const Ressources = () => {
           (r) => r.type === "scientific"
         );
         list = [...scientificDefaults, ...list];
-        localStorage.setItem("adminResources", JSON.stringify(list));
       }
     }
 
+    localStorage.setItem("adminResources", JSON.stringify(list));
     setResources(list);
     setFilteredResources(list);
   }, []);
@@ -252,7 +259,11 @@ const Ressources = () => {
             textDecoration: "none",
           }}
         >
-          {resource.type === "scientific" ? "Open article →" : "Open resource →"}
+          {resource.type === "scientific"
+            ? "Open article →"
+            : resource.type === "project"
+              ? "View on GitHub →"
+              : "Open resource →"}
         </a>
       ) : null}
     </article>
@@ -311,9 +322,8 @@ const Ressources = () => {
               lineHeight: 1.65,
             }}
           >
-            Development materials (tutorials, packages, snippets) and my
-            scientific writing — including drafts and work in progress, not only
-            published papers.
+            Open-source projects I built, plus scientific writing — including
+            drafts and work in progress, not only published papers.
           </p>
 
           <Link
@@ -377,6 +387,7 @@ const Ressources = () => {
                 >
                   <option value="all">All</option>
                   <option value="scientific">Scientific articles</option>
+                  <option value="project">Open-source projects</option>
                   <option value="tutorial">Tutorials</option>
                   <option value="package">NPM packages</option>
                   <option value="snippet">Snippets</option>
@@ -467,7 +478,7 @@ const Ressources = () => {
                   {filterType === "all" && (
                     <>
                       <h2 style={sectionTitleStyle}>
-                        Tutorials &amp; development resources
+                        Open-source &amp; development resources
                       </h2>
                       <p
                         style={{
@@ -477,8 +488,8 @@ const Ressources = () => {
                           lineHeight: 1.55,
                         }}
                       >
-                        Practical materials for software engineering and
-                        learning.
+                        Projects I developed and other practical engineering
+                        materials.
                       </p>
                     </>
                   )}
