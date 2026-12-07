@@ -13,6 +13,8 @@ import imgBazargo from "../images/projects/bazargo.png";
 import imgCompaplus from "../images/projects/compaplus.png";
 import imgMlsa from "../images/projects/mlsa.png";
 import imgMlsaLinkedin from "../images/projects/mlsa-linkedin.png";
+import imgWorkshopDotnet from "../images/projects/workshop-dotnet.png";
+import imgHackathonNyuad from "../images/projects/hackathon-nyuad.png";
 import imgFallback from "../images/design-desk.jpeg";
 
 const cellStyle = {
@@ -84,16 +86,16 @@ const projectList = [
   {
     title: "Workshop .NET C# — RESTful API",
     description:
-      "Led the online workshop “Mastering the Basics of RESTful API with .NET C# (Web API)” — presentation and live coding.",
-    url: "https://mvp.microsoft.com/fr-FR/events/47078",
-    image: imgFallback,
+      "Led the online workshop “Mastering the Basics of RESTful API with .NET C# (Web API)” — presentation and live coding. 28 décembre 2024 / 19:00 – 20:30 (Greenwich Standard Time).",
+    url: "https://mvp.microsoft.com/fr-FR/studentambassadors/profile/8a9ab462-afce-4e4c-b222-abc409bac550",
+    image: imgWorkshopDotnet,
   },
   {
     title: "International Hackathon — Quantum Computing",
     description:
       "12th Annual International Hackathon for Social Good (NYUAD): quantum computing project with Quantum Arise in Lomé.",
-    url: "https://hackathon.nyuad.nyu.edu/year/2024/",
-    image: imgFallback,
+    url: "https://www.linkedin.com/posts/emmanuel-amela_i-recently-had-the-privilege-of-participating-ugcPost-7191988082768809985-82cc/?utm_source=share&utm_medium=member_desktop",
+    image: imgHackathonNyuad,
   },
   {
     title: "Microsoft Learn Student Ambassador",
