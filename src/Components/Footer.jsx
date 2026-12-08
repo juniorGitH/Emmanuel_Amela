@@ -1,124 +1,210 @@
 /**
- * Footer component
- *
- * Displays avenues to contact you.
- * Contact information is passed in from the App component that
- * renders the Footer.
- *
- * If a social value has an empty string it will not be displayed.
+ * Footer component — socials, contact, legal links
  */
 import React from "react";
-import devDotToIcon from "../images/socials/devdotto.svg";
+import { Link } from "react-router-dom";
 import envelopeIcon from "../images/socials/envelope.svg";
 import gitHubIcon from "../images/socials/github.svg";
-import instagramIcon from "../images/socials/instagram.svg";
 import linkedInIcon from "../images/socials/linkedin.svg";
 import twitterIcon from "../images/socials/twitter.svg";
 import youTubeIcon from "../images/socials/youtube.svg";
 
 const Footer = ({
-    devDotTo = "",
-    email = "Emmanuel.Amela@studentambassadors.com",
-    gitHub = "https://github.com/juniorGitH",
-    instagram = "https://www.instagram.com/amela_emmanuel/",
-    linkedIn = "linkedin.com/in/emmanuel-amela/",
-    name = "Emmanuel Amela",
-    primaryColor = "#000", // tu peux ajuster selon ton thème
-    twitter = "https://x.com/AmelaJunior",
-    youTube = "https://www.youtube.com/@codeAiMastery",
+  email = "Emmanuel.Amela@studentambassadors.com",
+  gitHub = "juniorGitH",
+  linkedIn = "emmanuel-amela",
+  name = "Emmanuel AMELA",
+  primaryColor = "#4E567E",
+  twitter = "AmelaJunior",
+  youTube = "@codeAiMastery",
 }) => {
-    return (
-        <div
-            id="footer"
-            style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: "2rem",
-                padding: "3rem 1rem",
-                backgroundColor: primaryColor,
-                width: "100%",
-                boxSizing: "border-box",
-            }}
+  const gitHubUrl = gitHub.startsWith("http")
+    ? gitHub
+    : `https://github.com/${gitHub}`;
+  const linkedInUrl = linkedIn.startsWith("http")
+    ? linkedIn
+    : `https://www.linkedin.com/in/${linkedIn.replace(/\/$/, "")}`;
+  const twitterUrl = twitter.startsWith("http")
+    ? twitter
+    : `https://x.com/${twitter.replace(/^@/, "")}`;
+  const youTubeUrl = youTube.startsWith("http")
+    ? youTube
+    : `https://www.youtube.com/${youTube.replace(/\/$/, "")}`;
+
+  const legalLinkStyle = {
+    color: "white",
+    textDecoration: "none",
+    fontSize: "0.9rem",
+  };
+
+  return (
+    <footer
+      id="footer"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "1.5rem",
+        padding: "3rem 1rem",
+        backgroundColor: primaryColor,
+        width: "100%",
+        boxSizing: "border-box",
+      }}
+    >
+      <p
+        style={{
+          margin: 0,
+          color: "white",
+          textAlign: "center",
+          maxWidth: "560px",
+          lineHeight: 1.6,
+          fontSize: "0.95rem",
+        }}
+      >
+        {name} — software engineer, Microsoft Learn Student Ambassador, MSc
+        Computer Systems (EPL–UTBM).
+      </p>
+
+      <a
+        href={`mailto:${email}`}
+        style={{
+          color: "#D2F1E4",
+          fontWeight: 500,
+          textDecoration: "none",
+          fontSize: "0.95rem",
+        }}
+      >
+        {email}
+      </a>
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap: "1.25rem",
+          alignItems: "center",
+        }}
+      >
+        {email && (
+          <a href={`mailto:${email}`} aria-label="Email">
+            <img
+              src={envelopeIcon}
+              alt=""
+              className="socialIcon"
+              style={{ maxWidth: "100%", height: "auto" }}
+            />
+          </a>
+        )}
+        <a href={gitHubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <img
+            src={gitHubIcon}
+            alt=""
+            className="socialIcon"
+            style={{ maxWidth: "100%", height: "auto" }}
+          />
+        </a>
+        <a
+          href={linkedInUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
         >
-            <div
-                style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    flexWrap: "wrap",
-                    gap: "1.5rem",
-                    maxWidth: "100%",
-                    padding: "0 1rem",
-                }}
-            >
-                {email && (
-                    <a href={`mailto:${email}`} style={{ margin: "0.5rem" }}>
-                        <img src={envelopeIcon} alt="email" className="socialIcon" style={{ maxWidth: "100%", height: "auto" }} />
-                    </a>
-                )}
-                {devDotTo && (
-                    <a href={`https://dev.to/${devDotTo}`} target="_blank" rel="noopener noreferrer" style={{ margin: "0.5rem" }}>
-                        <img src={devDotToIcon} alt="Dev.to" className="socialIcon" style={{ maxWidth: "100%", height: "auto" }} />
-                    </a>
-                )}
-                {gitHub && (
-                    <a href={`https://github.com/${gitHub}`} target="_blank" rel="noopener noreferrer" style={{ margin: "0.5rem" }}>
-                        <img src={gitHubIcon} alt="GitHub" className="socialIcon" style={{ maxWidth: "100%", height: "auto" }} />
-                    </a>
-                )}
-                {instagram && (
-                    <a href={`https://www.instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" style={{ margin: "0.5rem" }}>
-                        <img src={instagramIcon} alt="Instagram" className="socialIcon" style={{ maxWidth: "100%", height: "auto" }} />
-                    </a>
-                )}
-                {linkedIn && (
-                    <a href={`https://www.linkedin.com/in/${linkedIn}`} target="_blank" rel="noopener noreferrer" style={{ margin: "0.5rem" }}>
-                        <img src={linkedInIcon} alt="LinkedIn" className="socialIcon" style={{ maxWidth: "100%", height: "auto" }} />
-                    </a>
-                )}
-                {twitter && (
-                    <a href={`https://twitter.com/${twitter}`} target="_blank" rel="noopener noreferrer" style={{ margin: "0.5rem" }}>
-                        <img src={twitterIcon} alt="Twitter" className="socialIcon" style={{ maxWidth: "100%", height: "auto" }} />
-                    </a>
-                )}
-                {youTube && (
-                    <a href={`https://www.youtube.com/${youTube}`} target="_blank" rel="noopener noreferrer" style={{ margin: "0.5rem" }}>
-                        <img src={youTubeIcon} alt="YouTube" className="socialIcon" style={{ maxWidth: "100%", height: "auto" }} />
-                    </a>
-                )}
-            </div>
-            <div
-                style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    flexWrap: "wrap",
-                    gap: "1.5rem",
-                    maxWidth: "100%",
-                    padding: "0 1rem",
-                    marginTop: "1rem",
-                }}
-            >
-                <a href="/mentions-legales" style={{ color: "white", textDecoration: "none" }}>Mentions légales</a>
-                <a href="/conditions-generales-utilisation" style={{ color: "white", textDecoration: "none" }}>Conditions générales d'utilisation</a>
-                <a href="/politique-protection-donnees-personnelles" style={{ color: "white", textDecoration: "none" }}>Politique de protection des données personnelles</a>
-                <a href="/politique-cookies" style={{ color: "white", textDecoration: "none" }}>Cookies</a>
-                <a href="/declaration-accessibilite" style={{ color: "white", textDecoration: "none" }}>Déclaration d'accessibilité</a>
-                <a href="/securite" style={{ color: "white", textDecoration: "none" }}>Sécurité</a>
-            </div>
-            <p
-                className="small"
-                style={{
-                    marginTop: 0,
-                    color: "white",
-                    textAlign: "center",
-                    padding: "0 1rem",
-                    wordWrap: "break-word",
-                }}
-            >
-                 {name}
-            </p>
-        </div>
-    );
+          <img
+            src={linkedInIcon}
+            alt=""
+            className="socialIcon"
+            style={{ maxWidth: "100%", height: "auto" }}
+          />
+        </a>
+        <a
+          href={twitterUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X / Twitter"
+        >
+          <img
+            src={twitterIcon}
+            alt=""
+            className="socialIcon"
+            style={{ maxWidth: "100%", height: "auto" }}
+          />
+        </a>
+        <a
+          href={youTubeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+        >
+          <img
+            src={youTubeIcon}
+            alt=""
+            className="socialIcon"
+            style={{ maxWidth: "100%", height: "auto" }}
+          />
+        </a>
+      </div>
+
+      <nav
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap: "1rem 1.35rem",
+          maxWidth: "900px",
+          textAlign: "center",
+        }}
+        aria-label="Footer"
+      >
+        <Link to="/contact" style={legalLinkStyle}>
+          Contact
+        </Link>
+        <Link to="/projets" style={legalLinkStyle}>
+          Projets
+        </Link>
+        <Link to="/research-blog" style={legalLinkStyle}>
+          Blog
+        </Link>
+        <Link to="/ressources" style={legalLinkStyle}>
+          Ressources
+        </Link>
+        <Link to="/mentions-legales" style={legalLinkStyle}>
+          Mentions légales
+        </Link>
+        <Link to="/conditions-generales-utilisation" style={legalLinkStyle}>
+          CGU
+        </Link>
+        <Link
+          to="/politique-protection-donnees-personnelles"
+          style={legalLinkStyle}
+        >
+          Confidentialité
+        </Link>
+        <Link to="/politique-cookies" style={legalLinkStyle}>
+          Cookies
+        </Link>
+        <Link to="/declaration-accessibilite" style={legalLinkStyle}>
+          Accessibilité
+        </Link>
+        <Link to="/securite" style={legalLinkStyle}>
+          Sécurité
+        </Link>
+      </nav>
+
+      <p
+        className="small"
+        style={{
+          marginTop: 0,
+          color: "rgba(255,255,255,0.85)",
+          textAlign: "center",
+          padding: "0 1rem",
+          fontSize: "0.85rem",
+        }}
+      >
+        © {new Date().getFullYear()} {name} · e-a.codes
+      </p>
+    </footer>
+  );
 };
 
 export default Footer;

@@ -1,8 +1,9 @@
 /**
- * Research interest and blog — Quantum computing page
+ * Research interest and blog — Quantum computing page + article index
  */
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
+import { blogPosts } from "../data/blogPosts";
 
 const quantumAdvantages = [
   {
@@ -66,55 +67,6 @@ const researchInterests = [
   },
 ];
 
-const blogPosts = [
-  {
-    id: 1,
-    date: "2026-12-06",
-    category: "Hardware landscape",
-    title: "Where quantum processors stand today",
-    excerpt:
-      "We are still in the NISQ era, but 2023–2026 changed the game: error correction is starting to work below threshold on superconducting and neutral-atom platforms. The race is no longer only about more qubits — it is about cheaper, higher-quality logical qubits.",
-    body: `Today's leading systems sit roughly in these camps:
-
-Superconducting (IBM, Google, Rigetti): fast gates, industrial maturity, around 100–150+ qubits on flagship chips.
-Trapped ions (Quantinuum, IonQ): highest reported fidelities and all-to-all connectivity, slower gates.
-Neutral atoms (QuEra, Pasqal, Atom Computing): largest arrays and reconfigurable connectivity.
-Photonic, silicon spin, and topological approaches: each betting on manufacturability or intrinsic protection — with topological Majorana qubits still scientifically contested.
-
-Useful machines will need many physical qubits per logical qubit. Until that overhead drops, quantum advantage for everyday problems remains a research frontier — not a finished product.`,
-  },
-  {
-    id: 2,
-    date: "2026-12-01",
-    category: "Foundations",
-    title: "Why qubit processors matter more than classical bits",
-    excerpt:
-      "Classical computers are extraordinarily good at what they do. Quantum processors earn a place only where superposition, entanglement, and interference give a structural advantage — not because qubits are faster bits.",
-    body: `A classical bit stores one definite value. A qubit stores amplitudes. With entanglement and interference, algorithms can solve certain structured problems with fewer steps than the best known classical methods (search, period finding, quantum simulation).
-
-That does not mean quantum replaces classical computing. It means we need quantum processors for the slice of problems that are hard precisely because nature is quantum — or because the mathematical structure matches a quantum algorithm.
-
-My research interest sits at that boundary: understanding hardware limits, writing software that respects them, and choosing algorithms that have a credible path from theory to device.`,
-  },
-  {
-    id: 3,
-    date: "2026-11-20",
-    category: "Learning path",
-    title: "From gates to research: my quantum focus",
-    excerpt:
-      "Knowing Hadamard, superposition, and basic circuits is the entry ticket. Research begins when you connect those gates to noise, error correction, hybrid workflows, and real processor trade-offs.",
-    body: `I am deepening this path through my MSc (EPL–UTBM), the quantum computing course with Pr. Frédéric Holweck, community work, and experience linked to Quantum ARISE.
-
-Near-term goals:
-1. Strengthen linear algebra and quantum mechanics formalism for algorithm proofs.
-2. Implement and benchmark circuits (Qiskit / Cirq) with noise models.
-3. Study surface-code intuition and logical vs physical metrics.
-4. Publish notes and open experiments on this blog as the work matures.
-
-This page is the public notebook for that journey.`,
-  },
-];
-
 const cellStyle = {
   backgroundColor: "#f9f9f9",
   borderRadius: "8px",
@@ -134,9 +86,11 @@ const sectionTitleStyle = {
   textAlign: "center",
 };
 
-const ResearchBlog = () => {
-  const [expandedPost, setExpandedPost] = useState(null);
+const sortedPosts = [...blogPosts].sort(
+  (a, b) => new Date(b.date) - new Date(a.date)
+);
 
+const ResearchBlog = () => {
   return (
     <section
       id="research-blog"
@@ -173,8 +127,9 @@ const ResearchBlog = () => {
               lineHeight: 1.65,
             }}
           >
-            Quantum computing notes, research directions, and short posts on
-            processors, algorithms, and hybrid classical–quantum systems.
+            Quantum computing interests, engineering notes, community work, and
+            project write-ups. These are learning and portfolio articles — not
+            claimed scientific publications.
           </p>
           <Link
             to="/"
@@ -183,13 +138,24 @@ const ResearchBlog = () => {
               color: "#0066cc",
               textDecoration: "none",
               fontWeight: 500,
+              marginRight: "1rem",
             }}
           >
             ← Back to home
           </Link>
+          <Link
+            to="/contact"
+            style={{
+              display: "inline-block",
+              color: "#0066cc",
+              textDecoration: "none",
+              fontWeight: 500,
+            }}
+          >
+            Contact →
+          </Link>
         </div>
 
-        {/* Intro */}
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={sectionTitleStyle}>Why we need qubit processors</h2>
           <p
@@ -271,7 +237,6 @@ const ResearchBlog = () => {
           </p>
         </div>
 
-        {/* Research interests */}
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={{ ...sectionTitleStyle, marginBottom: "1.25rem" }}>
             Research interests
@@ -311,7 +276,6 @@ const ResearchBlog = () => {
           </div>
         </div>
 
-        {/* Blog */}
         <div>
           <h2 style={sectionTitleStyle}>Blog</h2>
           <p
@@ -323,7 +287,8 @@ const ResearchBlog = () => {
               maxWidth: "560px",
             }}
           >
-            Short posts on hardware, foundations, and my research learning path.
+            {sortedPosts.length} articles on projects, community, academia, and
+            quantum learning. Open a post for the full text.
           </p>
 
           <div
@@ -334,87 +299,70 @@ const ResearchBlog = () => {
               alignItems: "start",
             }}
           >
-            {blogPosts.map((post) => {
-              const isOpen = expandedPost === post.id;
-              return (
-                <article
-                  key={post.id}
+            {sortedPosts.map((post) => (
+              <article
+                key={post.id}
+                style={{
+                  ...cellStyle,
+                  height: "auto",
+                  alignSelf: "start",
+                }}
+              >
+                <p
                   style={{
-                    ...cellStyle,
-                    height: "auto",
-                    alignSelf: "start",
+                    margin: "0 0 0.45rem",
+                    fontSize: "0.82rem",
+                    color: "#7f8c8d",
                   }}
                 >
-                  <p
-                    style={{
-                      margin: "0 0 0.45rem",
-                      fontSize: "0.82rem",
-                      color: "#7f8c8d",
-                    }}
-                  >
-                    {new Date(post.date).toLocaleDateString("en-GB", {
-                      year: "numeric",
-                      month: "short",
-                      day: "numeric",
-                    })}
-                    {" · "}
-                    {post.category}
-                  </p>
-                  <h3
-                    style={{
-                      margin: "0 0 0.65rem",
-                      color: "#222",
-                      fontSize: "1.1rem",
-                      fontWeight: 600,
-                      lineHeight: 1.35,
-                    }}
+                  {new Date(post.date).toLocaleDateString("en-GB", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
+                  {" · "}
+                  {post.category}
+                </p>
+                <h3
+                  style={{
+                    margin: "0 0 0.65rem",
+                    color: "#222",
+                    fontSize: "1.1rem",
+                    fontWeight: 600,
+                    lineHeight: 1.35,
+                  }}
+                >
+                  <Link
+                    to={`/research-blog/${post.id}`}
+                    style={{ color: "inherit", textDecoration: "none" }}
                   >
                     {post.title}
-                  </h3>
-                  <p
-                    style={{
-                      margin: "0 0 0.85rem",
-                      color: "#444",
-                      lineHeight: 1.65,
-                      fontSize: "0.95rem",
-                    }}
-                  >
-                    {post.excerpt}
-                  </p>
-                  {isOpen && (
-                    <div
-                      style={{
-                        marginBottom: "0.85rem",
-                        paddingTop: "0.85rem",
-                        borderTop: "1px solid #e5e5e5",
-                        color: "#333",
-                        lineHeight: 1.7,
-                        fontSize: "0.92rem",
-                        whiteSpace: "pre-line",
-                      }}
-                    >
-                      {post.body}
-                    </div>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setExpandedPost(isOpen ? null : post.id)}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      color: "#0066cc",
-                      fontWeight: 500,
-                      cursor: "pointer",
-                      padding: 0,
-                      fontSize: "0.9rem",
-                      alignSelf: "flex-start",
-                    }}
-                  >
-                    {isOpen ? "Show less" : "Read more →"}
-                  </button>
-                </article>
-              );
-            })}
+                  </Link>
+                </h3>
+                <p
+                  style={{
+                    margin: "0 0 0.85rem",
+                    color: "#444",
+                    lineHeight: 1.65,
+                    fontSize: "0.95rem",
+                  }}
+                >
+                  {post.excerpt}
+                </p>
+                <Link
+                  to={`/research-blog/${post.id}`}
+                  style={{
+                    color: "#0066cc",
+                    fontWeight: 500,
+                    fontSize: "0.9rem",
+                    textDecoration: "none",
+                    alignSelf: "flex-start",
+                  }}
+                >
+                  Read full article →
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </div>

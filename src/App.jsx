@@ -23,6 +23,8 @@ import PolitiqueCookies from "./Components/PolitiqueCookies";
 import DeclarationAccessibilite from "./Components/DeclarationAccessibilite";
 import Securite from "./Components/Securite";
 import ResearchBlog from "./Components/ResearchBlog";
+import BlogPost from "./Components/BlogPost";
+import Contact from "./Components/Contact";
 
 import "./styles.css";
 
@@ -155,6 +157,18 @@ const App = () => {
         <Route path="/research-blog" element={
           <Layout>
             <ResearchBlog />
+          </Layout>
+        } />
+        <Route path="/research-blog/:id" element={
+          <Layout>
+            <BlogPost />
+          </Layout>
+        } />
+
+        {/* Contact */}
+        <Route path="/contact" element={
+          <Layout>
+            <Contact />
           </Layout>
         } />
         

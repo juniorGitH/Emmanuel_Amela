@@ -314,10 +314,18 @@ const Header = () => {
 
               <Link
                 to="/research-blog"
-                style={navLinkStyle(location.pathname === '/research-blog')}
+                style={navLinkStyle(location.pathname.startsWith('/research-blog'))}
                 onClick={() => setShowProfileMenu(false)}
               >
                 Research & Blog
+              </Link>
+
+              <Link
+                to="/contact"
+                style={navLinkStyle(location.pathname === '/contact')}
+                onClick={() => setShowProfileMenu(false)}
+              >
+                Contact
               </Link>
 
               {/* Bouton CV - Desktop */}
@@ -525,10 +533,19 @@ const Header = () => {
             <Link
               to="/research-blog"
               onClick={() => setIsMenuOpen(false)}
-              style={mobileNavLinkStyle(location.pathname === '/research-blog')}
+              style={mobileNavLinkStyle(location.pathname.startsWith('/research-blog'))}
               className="mobile-menu-item"
             >
               Research & Blog
+            </Link>
+
+            <Link
+              to="/contact"
+              onClick={() => setIsMenuOpen(false)}
+              style={mobileNavLinkStyle(location.pathname === '/contact')}
+              className="mobile-menu-item"
+            >
+              Contact
             </Link>
 
             <button
